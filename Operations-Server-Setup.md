@@ -52,7 +52,7 @@ Swagger UI: http://localhost:8000/docs
 
 ## MCP サーバー
 
-LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md)。
+LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/SKILL.md)。
 
 ```bash
 # stdio (Claude Code / Claude Desktop)
@@ -79,9 +79,9 @@ LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https
 {
   "mcpServers": {
     "gaottt": {
-      "command": "/path/to/GER-RAG/.venv/bin/python",
+      "command": "/path/to/GaOTTT/.venv/bin/python",
       "args": ["-m", "gaottt.server.mcp_server"],
-      "cwd": "/path/to/GER-RAG"
+      "cwd": "/path/to/GaOTTT"
     }
   }
 }
@@ -97,7 +97,7 @@ LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https
     "gaottt": {
       "type": "local",
       "command": [
-        "/path/to/GER-RAG/.venv/bin/python",
+        "/path/to/GaOTTT/.venv/bin/python",
         "-m",
         "gaottt.server.mcp_server"
       ]
@@ -114,8 +114,10 @@ LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https
 
 | OS | データディレクトリ | 設定ファイル |
 |---|---|---|
-| Linux/macOS | `~/.local/share/gaottt/` | `~/.config/ger-rag/config.json` |
-| Windows | `%LOCALAPPDATA%\ger-rag\` | `%APPDATA%\ger-rag\config.json` |
+| Linux/macOS | `~/.local/share/gaottt/` | `~/.config/gaottt/config.json` |
+| Windows | `%LOCALAPPDATA%\gaottt\` | `%APPDATA%\gaottt\config.json` |
+
+旧名 GER-RAG 時代の `~/.local/share/ger-rag/` や `~/.config/ger-rag/` に既存データがあれば、`gaottt/config.py` の互換レイヤが自動検出して使用する（deprecation 警告を出力）。移行するなら `scripts/migrate-from-ger-rag.sh` を走らせる。
 
 カスタマイズ:
 ```bash
@@ -150,6 +152,20 @@ DM/group_DM は自動除外。長文は `---` セパレータまたは段落区�
 ingest(path="~/notes/", pattern="*.md", recursive=true)
 ingest(path="~/data.csv")
 ```
+
+### 投入直後の確認（読み取り専用）
+
+一括投入が終わった直後、**まだ何も `recall` されていない素の状態** を眺めたいときに使う:
+
+```bash
+.venv/bin/python scripts/bootstrap_report.py               # 既定（sample=10, k=5）
+.venv/bin/python scripts/bootstrap_report.py --sample 20   # 近傍プレビューを多めに
+.venv/bin/python scripts/bootstrap_report.py --dup-threshold 0.9  # 軟らかめの重複検出
+```
+
+3 セクションを出す: (1) summary + source 分布、(2) 近重複クラスタ（`merge` 候補）、(3) ランダムに選んだノードの FAISS top-K 近傍（**まだ張られていないが、最初の co-recall で結ばれる潜在的エッジ** のプレビュー）。
+
+DB への副作用なし、LLM 呼ばない。オンライン書き込み中の MCP サーバーと同時実行しても安全（read-only close で FAISS 再保存もしない）。
 
 ## テストクエリの実行
 

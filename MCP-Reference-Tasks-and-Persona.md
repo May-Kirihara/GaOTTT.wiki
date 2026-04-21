@@ -2,7 +2,7 @@
 
 Phase D で追加された **9 個** のツール。物理ネイティブなタスク管理 + 人格保存基盤。
 
-詳細設計は [Plans — Phase D](Plans-Phase-D-Persona-Tasks)、ツール仕様は [`SKILL.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md) を正とする。
+詳細設計は [Plans — Phase D](Plans-Phase-D-Persona-Tasks)、ツール仕様は [`SKILL.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/SKILL.md) を正とする。
 
 ## 階層構造
 

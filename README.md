@@ -86,7 +86,7 @@
 
 このリポジトリは GitHub Action による **自動同期** を運用中。`docs/wiki/` への push が GitHub Wiki repo に反映される。
 
-→ 保守者向け詳細: [`docs/maintainers/wiki-sync.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/maintainers/wiki-sync.md)
+→ 保守者向け詳細: [`docs/maintainers/wiki-sync.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/wiki-sync.md)
    （リンク変換、新ページ追加・削除・リネームの手順、トラブルシュート等）
 
 ### 注意点（簡易版）

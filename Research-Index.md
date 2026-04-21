@@ -13,7 +13,7 @@ GaOTTT の設計根拠、評価、実験レポートの目次。
 
 | レポート | 内容 |
 |---|---|
-| [Gravity as Optimizer (TTT)](Research-Gravity-As-Optimizer) | 重力式更新が Heavy ball SGD / Hebbian / SOM / TTT と数学的に同型である分析 |
+| [Gravity as Optimizer (TTT)](Research-Gravity-As-Optimizer) | 重力式更新と Heavy ball SGD / Hebbian / SOM / TTT の**構造的対応関係**の分析（解釈の前提つき） |
 
 ## 設計根拠
 
@@ -33,9 +33,9 @@ GaOTTT の最初期に書かれた設計・着想ノート。歴史的価値の�
 
 | ファイル | 内容 |
 |---|---|
-| [`docs/research/init-plan.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/init-plan.md) | 初期設計プラン（Gravity-Based Event-Driven RAG の最初の青写真） |
-| [`docs/research/plan.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/plan.md) | 詳細プラン（数式・スキーマ・ハイパーパラメータの最初の整理） |
-| [`docs/research/mcp_concept.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/mcp_concept.md) | MCP 設計の初期 Q&A（双方向利用、コンパクティング退避、リソース公開、プロンプト定義） |
+| [`docs/research/init-plan.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/init-plan.md) | 初期設計プラン（Gravity-Based Event-Driven RAG の最初の青写真） |
+| [`docs/research/plan.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/plan.md) | 詳細プラン（数式・スキーマ・ハイパーパラメータの最初の整理） |
+| [`docs/research/mcp_concept.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/mcp_concept.md) | MCP 設計の初期 Q&A（双方向利用、コンパクティング退避、リソース公開、プロンプト定義） |
 
 ## 設計から学んだこと
 
@@ -51,4 +51,4 @@ GaOTTT の最初期に書かれた設計・着想ノート。歴史的価値の�
 
 ## 一次ソース
 
-- [`docs/research/`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/) ── 全研究レポート
+- [`docs/research/`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/) ── 全研究レポート

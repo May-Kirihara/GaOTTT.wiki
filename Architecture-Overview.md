@@ -147,9 +147,9 @@ GaOTTT の主要な設計選択とその根拠:
 
 主要な処理フローの入り口を順に追えば、コード全体が読み解ける:
 
-1. **サーバー起動**: [`server/app.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/server/app.py) の `lifespan()` → 全コンポーネント初期化
-2. **MCP 起動**: [`server/mcp_server.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/server/mcp_server.py) の `get_engine()` → 遅延初期化
-3. **クエリ処理**: [`engine.query()`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/core/engine.py) → `gravity.propagate_gravity_wave()` → 仮想座標スコアリング
+1. **サーバー起動**: [`server/app.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/server/app.py) の `lifespan()` → 全コンポーネント初期化
+2. **MCP 起動**: [`server/mcp_server.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/server/mcp_server.py) の `get_engine()` → 遅延初期化
+3. **クエリ処理**: [`engine.query()`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/core/engine.py) → `gravity.propagate_gravity_wave()` → 仮想座標スコアリング
 4. **軌道力学**: `engine._update_simulation()` → `gravity.update_orbital_state()`（3 段階物理）
 5. **MCP `remember`**: `mcp_server.remember()` → `_save_memory()` → `engine.index_documents()`
 6. **MCP `commit`** (Phase D): `mcp_server.commit()` → `_save_memory(source="task")` → `engine.relate(fulfills, parent)`
@@ -162,5 +162,5 @@ GaOTTT の主要な設計選択とその根拠:
 
 ## コード参照
 
-- [`gaottt/`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/) — 全モジュールの実装
-- [`gaottt/config.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/config.py) — 全ハイパーパラメータ
+- [`gaottt/`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/) — 全モジュールの実装
+- [`gaottt/config.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/config.py) — 全ハイパーパラメータ

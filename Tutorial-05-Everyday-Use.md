@@ -187,7 +187,7 @@ GaOTTT は **「使い込むほど育つ」** タイプの道具です。最初�
 
 ### 💡 もっと使い込みたくなったら
 
-- 全機能の詳しい使い方: [SKILL.md](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md)
+- 全機能の詳しい使い方: [SKILL.md](https://github.com/May-Kirihara/GaOTTT/blob/main/SKILL.md)
 - 物理アナロジーで遊ぶ: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
 - 他の使い方ガイド:
   - [長期記憶として](Guides-Use-As-Memory)

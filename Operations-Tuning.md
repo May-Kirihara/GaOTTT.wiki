@@ -2,7 +2,7 @@
 
 `gaottt/config.py` の `GERConfig` を編集してサーバー再起動で反映。
 
-すべてのハイパーパラメータの一次ソース: [`gaottt/config.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/gaottt/config.py)
+すべてのハイパーパラメータの一次ソース: [`gaottt/config.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/gaottt/config.py)
 
 ---
 

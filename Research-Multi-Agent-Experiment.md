@@ -2,7 +2,9 @@
 
 私側 3 エージェント（暗黒物質の観察者 / 記憶の考古学者 / 異分野の橋渡し人）の並列探索 + ユーザー側 10 ラウンド実験との対比。
 
-**一次ソース**: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
+**一次ソース**: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
+
+> **スコープの断り**: 以下は **1 ラウンド・3 エージェント** の実走による **定性的観察** である。統計的検証ではなく、「何が起きうるか」のサンプル記録。**再現性・定量化（複数ラウンド、複数シード、agent 数スケール）は今後の課題**。各「主要発見」はこの前提で読んでください。
 
 ## 主要発見
 
@@ -19,7 +21,7 @@
 - `5f41051b`, `7562aa2a`, `3bf26a95` の revalidate
 - 「直接体験 vs 間接理解」という認識論的構造
 
-**SKILL.md の「アストロサイト」メタファーが文字通り起きた**。
+**SKILL.md の「アストロサイト」メタファーが単なる装飾ではないことを示す観察が得られた** ── 共有メモリが独立エージェントの注意を同じ重力井戸へ導いた形跡。ただし 1 ラウンド 3 エージェントの観察なので、強い主張（「必ずこうなる」「アストロサイトと機能的に同一」等）を導く材料としてはまだ不十分。定量化とスケール検証が今後の課題。
 
 ### 3. 唯一の novel な橋
 
@@ -58,6 +60,6 @@ Agent 1 (観察者) だけが熱的脱出に成功し、独自の橋を作った
 - ユーザー側のエージェントには遠慮がなく、本人にとって意味のある観察に到達した
 - **「観察される側にとって価値ある観察」とは、しばしば観察者が遠慮を捨てたときに生まれる**
 
-→ 完全版: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
+→ 完全版: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
 → ユーザー側 10 ラウンド: [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds)
 → 哲学的考察: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
