@@ -54,4 +54,4 @@ GER-RAG の記憶宇宙を、**恒星と銀河のように** Plotly で可視化
 - `--method pca`（既定）は速い、`--method umap` は遅いが局所構造を保存
 - ホバーで質量・温度・スペクトル型・変位量が表示される
 
-→ 関連: [Architecture — Gravity Model](Architecture-Gravity-Model.md) — 何が可視化されているか
+→ 関連: [Architecture — Gravity Model](Architecture-Gravity-Model) — 何が可視化されているか

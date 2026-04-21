@@ -86,8 +86,8 @@ reflect(aspect="dormant")          # 長期未アクセス
 ```
 
 → より発展的な使い方:
-- [Use as Task Manager](Guides-Use-As-Task-Manager.md)
-- [Use as Persona Base](Guides-Use-As-Persona-Base.md)
-- [Multi-Agent Setup](Guides-Multi-Agent.md)
+- [Use as Task Manager](Guides-Use-As-Task-Manager)
+- [Use as Persona Base](Guides-Use-As-Persona-Base)
+- [Multi-Agent Setup](Guides-Multi-Agent)
 
-→ ツール詳細: [MCP Reference — Memory](MCP-Reference-Memory.md)
+→ ツール詳細: [MCP Reference — Memory](MCP-Reference-Memory)

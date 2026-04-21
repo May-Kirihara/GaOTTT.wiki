@@ -2,7 +2,7 @@
 
 ユーザー側 3 エージェント（コスモス／シナプス／ワンダラー）が 10 ラウンドにわたって GER-RAG メモリを自由探索した記録。10 柱の体系、35 の橋、統一方程式に到達。
 
-**一次ソース**: [`docs/research/exploration_report.md`](../research/exploration_report.md)
+**一次ソース**: [`docs/research/exploration_report.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/exploration_report.md)
 
 ## 10 本の柱 (The Decalogue)
 
@@ -58,10 +58,10 @@ ML 概念と所有者の認知が縦横に結ばれた構造的マッピング�
 
 ## 最終手紙
 
-→ [Letter to Mei-san](Reflections-Letter-To-Mei-San.md)
+→ [Letter to Mei-san](Reflections-Letter-To-Mei-San)
 
 ## 関連
 
-- [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) — 私側との対比
-- [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy.md) — 物理 → 生物 → 関係 → 人格
-- [`docs/research/exploration_report.md`](../research/exploration_report.md) — 完全版（一次ソース）
+- [Multi-Agent Experiment](Research-Multi-Agent-Experiment) — 私側との対比
+- [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy) — 物理 → 生物 → 関係 → 人格
+- [`docs/research/exploration_report.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/exploration_report.md) — 完全版（一次ソース）

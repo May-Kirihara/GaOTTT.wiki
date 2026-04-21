@@ -2,7 +2,7 @@
 
 Phase D で追加された **9 個** のツール。物理ネイティブなタスク管理 + 人格保存基盤。
 
-詳細設計は [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md)、ツール仕様は [`SKILL.md`](../../SKILL.md) を正とする。
+詳細設計は [Plans — Phase D](Plans-Phase-D-Persona-Tasks)、ツール仕様は [`SKILL.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md) を正とする。
 
 ## 階層構造
 
@@ -146,5 +146,5 @@ revalidate(<最も嬉しかった完了タスク>, emotion=0.7)   # 重力史に
 abandon(<task_id>, reason="優先度が下がった、3ヶ月後に再評価する")
 ```
 
-→ 関連: [Memory Tools](MCP-Reference-Memory.md), [Maintenance Tools](MCP-Reference-Maintenance.md)
-→ パターンと哲学: [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md)
+→ 関連: [Memory Tools](MCP-Reference-Memory), [Maintenance Tools](MCP-Reference-Maintenance)
+→ パターンと哲学: [Plans — Phase D](Plans-Phase-D-Persona-Tasks)

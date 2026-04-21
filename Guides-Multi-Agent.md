@@ -10,7 +10,7 @@ GER-RAG はマルチエージェント実験で、**明示的なメッセージ�
 - 一人の `relate` が他者の `reflect(connections)` で見える
 - 「最近触られた高温ノード」に他者が引き寄せられる
 
-→ 詳細: [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md)
+→ 詳細: [Multi-Agent Experiment](Research-Multi-Agent-Experiment)
 
 これは **設計時に意図されていなかった性質**。Phase A〜C の累積で創発した。
 
@@ -45,7 +45,7 @@ export GER_RAG_DATA_DIR=~/.local/share/ger-rag    # 既定
 - `PRAGMA busy_timeout=30000`（ロック中は最大 30 秒待機）
 - `PRAGMA wal_autocheckpoint=2000`（WAL の肥大化を抑制）
 
-→ 詳細: [Architecture — Concurrency](Architecture-Concurrency.md)
+→ 詳細: [Architecture — Concurrency](Architecture-Concurrency)
 
 ## 推奨運用
 
@@ -72,11 +72,11 @@ DB ロックが発生しても、エージェントは Markdown に直接書き�
 .venv/bin/bash scripts/run_benchmark_isolated.sh
 ```
 
-→ [Operations — Isolated Benchmark](Operations-Isolated-Benchmark.md)
+→ [Operations — Isolated Benchmark](Operations-Isolated-Benchmark)
 
 ## 関連
 
-- [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) — 私側 3 エージェントの実験
-- [Research — User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md) — ユーザー側 3 エージェントの 10 ラウンド実験
-- [Architecture — Concurrency](Architecture-Concurrency.md) — マルチプロセス安全性の詳細
-- [Letter to Mei-san](Reflections-Letter-To-Mei-San.md) — 共有メモリで起きた「予期せぬ贈り物」
+- [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment) — 私側 3 エージェントの実験
+- [Research — User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds) — ユーザー側 3 エージェントの 10 ラウンド実験
+- [Architecture — Concurrency](Architecture-Concurrency) — マルチプロセス安全性の詳細
+- [Letter to Mei-san](Reflections-Letter-To-Mei-San) — 共有メモリで起きた「予期せぬ贈り物」

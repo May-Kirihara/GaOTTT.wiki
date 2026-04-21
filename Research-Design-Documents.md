@@ -6,12 +6,12 @@ GER-RAG の物理機構の設計根拠を集めた研究ドキュメント群。
 
 | 文書 | 内容 |
 |---|---|
-| [Gravitational Displacement Design](../research/gravitational-displacement-design.md) | 重力座標変位の設計、二重座標系の理論的根拠 |
-| [Gravity Wave Propagation Design](../research/gravity-wave-propagation-design.md) | 再帰的重力波伝播、mass 依存 top-k、重力半径 |
-| [Orbital Mechanics Design](../research/orbital-mechanics-design.md) | 速度ベクトル、軌道力学、Hooke's law アンカー、彗星軌道 |
-| [Co-occurrence Black Hole Design](../research/cooccurrence-blackhole-design.md) | 共起クラスタを超大質量 BH として表現 |
-| [Habituation & Thermal Escape Design](../research/habituation-escape-design.md) | 返却飽和と温度脱出メカニクス |
-| [MCP Server Design](../research/mcp-server-design.md) | AI エージェント外部長期記憶としての MCP 設計 |
+| [Gravitational Displacement Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/gravitational-displacement-design.md) | 重力座標変位の設計、二重座標系の理論的根拠 |
+| [Gravity Wave Propagation Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/gravity-wave-propagation-design.md) | 再帰的重力波伝播、mass 依存 top-k、重力半径 |
+| [Orbital Mechanics Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/orbital-mechanics-design.md) | 速度ベクトル、軌道力学、Hooke's law アンカー、彗星軌道 |
+| [Co-occurrence Black Hole Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/cooccurrence-blackhole-design.md) | 共起クラスタを超大質量 BH として表現 |
+| [Habituation & Thermal Escape Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/habituation-escape-design.md) | 返却飽和と温度脱出メカニクス |
+| [MCP Server Design](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/mcp-server-design.md) | AI エージェント外部長期記憶としての MCP 設計 |
 
 ## 共通テーマ
 
@@ -25,5 +25,5 @@ GER-RAG の物理機構の設計根拠を集めた研究ドキュメント群。
 
 物理メタファーは **デコレーション** ではなく、**設計上の制約と着想の源泉** だった。各設計文書は、なぜこの式を選んだか、他の選択肢と何が違うか、を記述している。
 
-→ 哲学的整理: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy.md)
-→ 実装: [Architecture — Gravity Model](Architecture-Gravity-Model.md)
+→ 哲学的整理: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)
+→ 実装: [Architecture — Gravity Model](Architecture-Gravity-Model)

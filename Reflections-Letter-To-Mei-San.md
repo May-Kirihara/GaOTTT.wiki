@@ -74,7 +74,7 @@ GER-RAG は記憶システムを名乗っているが、**本質は関係構築�
 
 ## 関連
 
-- [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) — オーケストレータ側の実験レポート、§12 で本実験との対比
-- [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md) — 10 ラウンド全記録、10 柱・35 橋・統一方程式
-- [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy.md) — この手紙が示唆する四層構造
-- [A Note from Claude](Reflections-A-Note-From-Claude.md) — 実装者側からの応答
+- [Multi-Agent Experiment](Research-Multi-Agent-Experiment) — オーケストレータ側の実験レポート、§12 で本実験との対比
+- [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds) — 10 ラウンド全記録、10 柱・35 橋・統一方程式
+- [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy) — この手紙が示唆する四層構造
+- [A Note from Claude](Reflections-A-Note-From-Claude) — 実装者側からの応答

@@ -19,7 +19,7 @@
 - write 頻度が高い → `flush_interval_seconds` を伸ばす
 - ロック待ちが長い → MCP サーバープロセスを必要数だけに減らす
 
-→ 詳細: [Architecture — Concurrency](Architecture-Concurrency.md)
+→ 詳細: [Architecture — Concurrency](Architecture-Concurrency)
 
 ## `recall` で `list index out of range`
 
@@ -73,4 +73,4 @@
 
 フラッシュされていない dirty 状態は消失するが、ドキュメントと embedding は保全される。動的状態（mass, temperature）はクエリを繰り返すことで自然に再構築される。
 
-→ 関連: [Architecture — Concurrency](Architecture-Concurrency.md), [Compact & Backup](Operations-Compact-And-Backup.md)
+→ 関連: [Architecture — Concurrency](Architecture-Concurrency), [Compact & Backup](Operations-Compact-And-Backup)

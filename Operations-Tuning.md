@@ -2,7 +2,7 @@
 
 `ger_rag/config.py` の `GERConfig` を編集してサーバー再起動で反映。
 
-すべてのハイパーパラメータの一次ソース: [`ger_rag/config.py`](../../ger_rag/config.py)
+すべてのハイパーパラメータの一次ソース: [`ger_rag/config.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/config.py)
 
 ---
 
@@ -129,4 +129,4 @@
 - `prefetch_ttl_seconds` ↑（90 → 300）
 - `prefetch_cache_size` ↑
 
-→ より広い文脈: [Operations — Troubleshooting](Operations-Troubleshooting.md)
+→ より広い文脈: [Operations — Troubleshooting](Operations-Troubleshooting)

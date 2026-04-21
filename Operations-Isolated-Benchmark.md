@@ -59,4 +59,4 @@ rm -rf /tmp/ger-rag-bench
 .venv/bin/bash scripts/run_benchmark_isolated.sh
 ```
 
-→ 関連: [Tuning](Operations-Tuning.md), [Troubleshooting](Operations-Troubleshooting.md)
+→ 関連: [Tuning](Operations-Tuning), [Troubleshooting](Operations-Troubleshooting)

@@ -52,7 +52,7 @@ compact(
 
 週次〜月次推奨。`auto_merge=True` は不可逆なので明示的に。
 
-→ 詳細: [Operations — Compact & Backup](Operations-Compact-And-Backup.md)
+→ 詳細: [Operations — Compact & Backup](Operations-Compact-And-Backup)
 
 ## 確信度（F7）
 
@@ -150,4 +150,4 @@ compact()                                # TTL expire + FAISS rebuild
 compact(auto_merge=True, merge_threshold=0.95)   # 重複も自動合体
 ```
 
-→ 関連: [Memory Tools](MCP-Reference-Memory.md), [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md)
+→ 関連: [Memory Tools](MCP-Reference-Memory), [Tasks & Persona](MCP-Reference-Tasks-and-Persona)

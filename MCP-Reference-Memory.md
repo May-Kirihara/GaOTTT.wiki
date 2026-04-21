@@ -1,6 +1,6 @@
 # MCP Reference — Memory Tools
 
-GER-RAG の中核となる 6 つの記憶ツール。詳細仕様は [`SKILL.md`](../../SKILL.md) のツールセクションを正とする。
+GER-RAG の中核となる 6 つの記憶ツール。詳細仕様は [`SKILL.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md) のツールセクションを正とする。
 
 ## remember
 
@@ -62,7 +62,7 @@ explore(query=..., diversity=0.0-1.0, top_k=10)
 | `tasks_todo` / `tasks_doing` / `tasks_completed` / `tasks_abandoned` | Phase D タスク系 |
 | `commitments` / `values` / `intentions` / `relationships` / `persona` | Phase D 人格系 |
 
-→ Phase D の使い方は [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md)
+→ Phase D の使い方は [Tasks & Persona](MCP-Reference-Tasks-and-Persona)
 
 ## ingest
 
@@ -110,4 +110,4 @@ auto_remember(transcript=..., max_candidates=5, include_reasons=True)
 | `commitment` | 14 日 | 期限付き約束 |
 | `value` / `intention` / `style` / `relationship:<name>` | 永続 | Phase D 人格層 |
 
-→ 関連: [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md), [Maintenance](MCP-Reference-Maintenance.md)
+→ 関連: [Tasks & Persona](MCP-Reference-Tasks-and-Persona), [Maintenance](MCP-Reference-Maintenance)

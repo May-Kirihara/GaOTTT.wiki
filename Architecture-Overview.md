@@ -147,20 +147,20 @@ GER-RAG の主要な設計選択とその根拠:
 
 主要な処理フローの入り口を順に追えば、コード全体が読み解ける:
 
-1. **サーバー起動**: [`server/app.py`](../../ger_rag/server/app.py) の `lifespan()` → 全コンポーネント初期化
-2. **MCP 起動**: [`server/mcp_server.py`](../../ger_rag/server/mcp_server.py) の `get_engine()` → 遅延初期化
-3. **クエリ処理**: [`engine.query()`](../../ger_rag/core/engine.py) → `gravity.propagate_gravity_wave()` → 仮想座標スコアリング
+1. **サーバー起動**: [`server/app.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/server/app.py) の `lifespan()` → 全コンポーネント初期化
+2. **MCP 起動**: [`server/mcp_server.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/server/mcp_server.py) の `get_engine()` → 遅延初期化
+3. **クエリ処理**: [`engine.query()`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/core/engine.py) → `gravity.propagate_gravity_wave()` → 仮想座標スコアリング
 4. **軌道力学**: `engine._update_simulation()` → `gravity.update_orbital_state()`（3 段階物理）
 5. **MCP `remember`**: `mcp_server.remember()` → `_save_memory()` → `engine.index_documents()`
 6. **MCP `commit`** (Phase D): `mcp_server.commit()` → `_save_memory(source="task")` → `engine.relate(fulfills, parent)`
 
 ## 詳細セクション
 
-- [Storage & Schema](Architecture-Storage-And-Schema.md) ── テーブル定義、列の意味
-- [Gravity Model](Architecture-Gravity-Model.md) ── スコア式、軌道力学
-- [Concurrency](Architecture-Concurrency.md) ── WAL、busy_timeout、複数プロセス共存
+- [Storage & Schema](Architecture-Storage-And-Schema) ── テーブル定義、列の意味
+- [Gravity Model](Architecture-Gravity-Model) ── スコア式、軌道力学
+- [Concurrency](Architecture-Concurrency) ── WAL、busy_timeout、複数プロセス共存
 
 ## コード参照
 
-- [`ger_rag/`](../../ger_rag/) — 全モジュールの実装
-- [`ger_rag/config.py`](../../ger_rag/config.py) — 全ハイパーパラメータ
+- [`ger_rag/`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/) — 全モジュールの実装
+- [`ger_rag/config.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/config.py) — 全ハイパーパラメータ

@@ -2,7 +2,7 @@
 
 GER-RAG の HTTP API（FastAPI）の完全リファレンス。
 
-ベース URL: `http://localhost:8000` （[Operations — Server Setup](Operations-Server-Setup.md)）
+ベース URL: `http://localhost:8000` （[Operations — Server Setup](Operations-Server-Setup)）
 認証: なし（Phase 1）
 Swagger UI: http://localhost:8000/docs
 
@@ -107,7 +107,7 @@ Swagger UI: http://localhost:8000/docs
 
 結果は `final_score` 降順。負スコアのドキュメントは除外される。
 
-→ スコア式の詳細: [Architecture — Gravity Model](Architecture-Gravity-Model.md)
+→ スコア式の詳細: [Architecture — Gravity Model](Architecture-Gravity-Model)
 
 ---
 
@@ -146,7 +146,7 @@ Swagger UI: http://localhost:8000/docs
 
 - `404` ノードが存在しない
 
-→ 全列の意味: [Architecture — Storage & Schema](Architecture-Storage-And-Schema.md)
+→ 全列の意味: [Architecture — Storage & Schema](Architecture-Storage-And-Schema)
 
 ---
 
@@ -207,5 +207,5 @@ Swagger UI: http://localhost:8000/docs
 
 REST API は **ベンチマーク・評価・REST クライアント向け** の薄いラッパー。LLM エージェントは MCP プロトコル経由（25 ツール）で使うのが想定。
 
-→ MCP ツール一覧: [MCP Reference Index](MCP-Reference-Index.md)
-→ サーバー起動方法: [Operations — Server Setup](Operations-Server-Setup.md)
+→ MCP ツール一覧: [MCP Reference Index](MCP-Reference-Index)
+→ サーバー起動方法: [Operations — Server Setup](Operations-Server-Setup)

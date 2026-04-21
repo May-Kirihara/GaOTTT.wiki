@@ -2,7 +2,7 @@
 
 Static RAG と GER-RAG の比較、セッション適応性、創発性指標、ベンチマーク。
 
-**一次ソース**: [`docs/research/evaluation-report.md`](../research/evaluation-report.md)
+**一次ソース**: [`docs/research/evaluation-report.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/evaluation-report.md)
 
 ## 静的 RAG との比較サマリ
 
@@ -41,12 +41,12 @@ GER-RAG は両指標で Static RAG と質的に異なる挙動を示した。
 
 | スクリプト | 用途 |
 |---|---|
-| [`scripts/benchmark.py`](../../scripts/benchmark.py) | SC-001〜SC-007 の成功基準を自動検証（レイテンシ、mass 蓄積、temporal decay、共起エッジ、並行処理） |
-| [`scripts/eval_export.py`](../../scripts/eval_export.py) | 静的 RAG vs GER-RAG の比較データ書き出し、LLM-as-judge 用プロンプト生成 |
-| [`scripts/eval_compute.py`](../../scripts/eval_compute.py) | 外部 LLM 判定結果から nDCG / MRR / Precision を算出 |
-| [`scripts/run_benchmark_isolated.sh`](../../scripts/run_benchmark_isolated.sh) | 隔離 DB で安全に benchmark.py を回す |
+| [`scripts/benchmark.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/scripts/benchmark.py) | SC-001〜SC-007 の成功基準を自動検証（レイテンシ、mass 蓄積、temporal decay、共起エッジ、並行処理） |
+| [`scripts/eval_export.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/scripts/eval_export.py) | 静的 RAG vs GER-RAG の比較データ書き出し、LLM-as-judge 用プロンプト生成 |
+| [`scripts/eval_compute.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/scripts/eval_compute.py) | 外部 LLM 判定結果から nDCG / MRR / Precision を算出 |
+| [`scripts/run_benchmark_isolated.sh`](https://github.com/May-Kirihara/GER-RAG/blob/main/scripts/run_benchmark_isolated.sh) | 隔離 DB で安全に benchmark.py を回す |
 
 セッション適応性評価は **Before/After 方式** を採用: リセット → 観測 → 500 クエリのトレーニング → 再観測。
 
-→ 詳細評価レポート: [`docs/research/evaluation-report.md`](../research/evaluation-report.md)
-→ ベンチ実行方法: [Operations — Isolated Benchmark](Operations-Isolated-Benchmark.md)
+→ 詳細評価レポート: [`docs/research/evaluation-report.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/evaluation-report.md)
+→ ベンチ実行方法: [Operations — Isolated Benchmark](Operations-Isolated-Benchmark)

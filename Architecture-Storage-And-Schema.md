@@ -1,6 +1,6 @@
 # Architecture — Storage & Schema
 
-ストレージ層の詳細とテーブル定義。一次ソースは [`ger_rag/store/sqlite_store.py`](../../ger_rag/store/sqlite_store.py)。
+ストレージ層の詳細とテーブル定義。一次ソースは [`ger_rag/store/sqlite_store.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/store/sqlite_store.py)。
 
 ## 全体構成
 
@@ -95,7 +95,7 @@ CREATE INDEX idx_nodes_archived/expires_at/merged_into;
 - `.faiss` バイナリ + `.faiss.ids` テキストで永続化
 - 起動時にロード、shutdown 時に保存
 
-→ orphan ベクトル問題（`compact()` での rebuild）は [Concurrency](Architecture-Concurrency.md) と [Operations — Compact & Backup](Operations-Compact-And-Backup.md)
+→ orphan ベクトル問題（`compact()` での rebuild）は [Concurrency](Architecture-Concurrency) と [Operations — Compact & Backup](Operations-Compact-And-Backup)
 
 ## In-memory cache
 
@@ -106,4 +106,4 @@ CREATE INDEX idx_nodes_archived/expires_at/merged_into;
 - `dirty_*: set[str]` — 書き込み待ち
 - 5 秒ごと（既定）に write-behind タスクが flush
 
-→ 一次ソース: [`ger_rag/store/sqlite_store.py`](../../ger_rag/store/sqlite_store.py), [`ger_rag/store/cache.py`](../../ger_rag/store/cache.py)
+→ 一次ソース: [`ger_rag/store/sqlite_store.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/store/sqlite_store.py), [`ger_rag/store/cache.py`](https://github.com/May-Kirihara/GER-RAG/blob/main/ger_rag/store/cache.py)

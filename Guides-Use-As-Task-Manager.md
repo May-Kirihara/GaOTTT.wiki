@@ -134,5 +134,5 @@ reflect(aspect="commitments")                    # 既存 commitment の確認
 # 新しい commitment / intention を declare し直す
 ```
 
-→ ツール詳細: [MCP Reference — Tasks & Persona](MCP-Reference-Tasks-and-Persona.md)
-→ 設計の哲学: [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md)
+→ ツール詳細: [MCP Reference — Tasks & Persona](MCP-Reference-Tasks-and-Persona)
+→ 設計の哲学: [Plans — Phase D](Plans-Phase-D-Persona-Tasks)

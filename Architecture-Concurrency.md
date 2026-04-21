@@ -85,11 +85,11 @@ shutdown 時に明示的 `flush_to_store` を呼ぶので、graceful な終了�
 # → /tmp/ger-rag-bench/ で隔離実行、本番 DB は不可触
 ```
 
-→ [Operations — Isolated Benchmark](Operations-Isolated-Benchmark.md)
+→ [Operations — Isolated Benchmark](Operations-Isolated-Benchmark)
 
 ## 関連
 
-- [Storage & Schema](Architecture-Storage-And-Schema.md) — テーブル定義
-- [Operations — Compact & Backup](Operations-Compact-And-Backup.md) — FAISS rebuild の詳細
-- [Operations — Troubleshooting](Operations-Troubleshooting.md) — DB lock 関連
-- [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) — 実運用での発見（busy_timeout 未設定で連続失敗 → 修正の経緯）
+- [Storage & Schema](Architecture-Storage-And-Schema) — テーブル定義
+- [Operations — Compact & Backup](Operations-Compact-And-Backup) — FAISS rebuild の詳細
+- [Operations — Troubleshooting](Operations-Troubleshooting) — DB lock 関連
+- [Multi-Agent Experiment](Research-Multi-Agent-Experiment) — 実運用での発見（busy_timeout 未設定で連続失敗 → 修正の経緯）

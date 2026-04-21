@@ -2,13 +2,13 @@
 
 > 対象: `ger_rag/` 配下のコア・ストア・グラフ・サーバー実装
 > 言語: 日本語（保守・計画ドキュメント）
-> 関連: [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md), [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md), [Plans — Roadmap](Plans-Roadmap.md)
+> 関連: [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement), [Plans — Phase D](Plans-Phase-D-Persona-Tasks), [Plans — Roadmap](Plans-Roadmap)
 > 状態: **全完了** (2026-04-21)
 > 最終更新: 2026-04-21
 
 ## 0. なぜ本体改修が必要か
 
-[Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md) で計画している運用パターンのうち、いくつかは **SKILL.md（プロトコル文書）だけでは実現できない**。
+[Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement) で計画している運用パターンのうち、いくつかは **SKILL.md（プロトコル文書）だけでは実現できない**。
 これらは `ger_rag/` 本体に新しい API・スキーマ・スコアリング次元を追加する必要がある。
 
 本ドキュメントは、SKILL.md 改良と並走する **本体側の作業計画** をまとめる。
@@ -319,7 +319,7 @@ revalidate(node_id: str, certainty: float)  # 再確認したとき
 
 7. **F6 バックグラウンド prefetch**（大） — 全機能が揃った状態で導入
 
-各 Phase 完了時に [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md) の対応パターンを正式版に差し替える。
+各 Phase 完了時に [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement) の対応パターンを正式版に差し替える。
 
 ## 6. リスクと留意点
 
@@ -377,7 +377,7 @@ engine.compact(
 
 ## 7. 関連ドキュメント
 
-- [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md)
-- [Architecture — Overview](Architecture-Overview.md)
-- [Operations — Server Setup](Operations-Server-Setup.md), [Tuning](Operations-Tuning.md), [Troubleshooting](Operations-Troubleshooting.md)
-- [Plans — Roadmap](Plans-Roadmap.md)
+- [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement)
+- [Architecture — Overview](Architecture-Overview)
+- [Operations — Server Setup](Operations-Server-Setup), [Tuning](Operations-Tuning), [Troubleshooting](Operations-Troubleshooting)
+- [Plans — Roadmap](Plans-Roadmap)

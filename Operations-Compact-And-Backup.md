@@ -74,4 +74,4 @@ rm ~/.local/share/ger-rag/ger_rag.faiss.ids
 0 3 * * 0 echo 'compact()' | claude-code --mcp ger-rag-memory --no-interactive
 ```
 
-→ 関連: [Tuning](Operations-Tuning.md), [Architecture — Storage & Schema](Architecture-Storage-And-Schema.md)
+→ 関連: [Tuning](Operations-Tuning), [Architecture — Storage & Schema](Architecture-Storage-And-Schema)

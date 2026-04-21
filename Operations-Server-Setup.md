@@ -52,7 +52,7 @@ Swagger UI: http://localhost:8000/docs
 
 ## MCP サーバー
 
-LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](../../SKILL.md)。
+LLM の長期記憶として使う。プロトコル仕様は [`SKILL.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md)。
 
 ```bash
 # stdio (Claude Code / Claude Desktop)
@@ -165,4 +165,4 @@ ingest(path="~/data.csv")
 | full | 37（毎回シャッフル） | 多様なトピック網羅、共起パターン生成 |
 | stress | 82（37 多様 + 45 バースト） | 可視化デモ前の大量蓄積 |
 
-→ 関連: [Tuning](Operations-Tuning.md), [Compact & Backup](Operations-Compact-And-Backup.md), [Isolated Benchmark](Operations-Isolated-Benchmark.md), [Troubleshooting](Operations-Troubleshooting.md)
+→ 関連: [Tuning](Operations-Tuning), [Compact & Backup](Operations-Compact-And-Backup), [Isolated Benchmark](Operations-Isolated-Benchmark), [Troubleshooting](Operations-Troubleshooting)

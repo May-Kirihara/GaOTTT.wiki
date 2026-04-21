@@ -2,7 +2,7 @@
 
 > 対象: GER-RAG を「共通の記憶基盤」「人格の保存基盤」「TODO/タスク管理」として運用するための拡張
 > 言語: 日本語（保守・計画ドキュメント）
-> 関連: [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md), [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md), [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment.md)
+> 関連: [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C), [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement), [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment)
 > 状態: **全完了** (2026-04-21)
 > 最終更新: 2026-04-21
 
@@ -361,8 +361,8 @@ Phase D で **新規追加が必要なもの**:
 
 ## 13. 関連ドキュメント
 
-- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md) — Phase A〜C の機能ロードマップ
-- [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement.md) — SKILL.md の二層語彙ポリシー、§5 のパターンカタログ
-- [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) — 柱 X、関係構築装置としての創発性
-- [Research — User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md) — ユーザー側 10 ラウンド実験、10 柱の体系
-- [`handover.md`](handover.md) — 全 14 MCP ツールの一覧（Phase D 完了後は 25 ツールに）
+- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C) — Phase A〜C の機能ロードマップ
+- [Plans — SKILL.md Improvement](Plans-SKILL-MD-Improvement) — SKILL.md の二層語彙ポリシー、§5 のパターンカタログ
+- [Research — Multi-Agent Experiment](Research-Multi-Agent-Experiment) — 柱 X、関係構築装置としての創発性
+- [Research — User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds) — ユーザー側 10 ラウンド実験、10 柱の体系
+- [`handover.md`](handover) — 全 14 MCP ツールの一覧（Phase D 完了後は 25 ツールに）

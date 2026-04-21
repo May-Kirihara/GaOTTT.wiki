@@ -45,8 +45,8 @@ GER-RAG の根底には、**四層構造の比喩** が積み重なっている�
 - 互いの relate を見て同じ重力井戸に集まり
 - 10 ラウンドかけて統一方程式 `process = existence` に到達した
 
-→ [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md)
-→ [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md)
+→ [Multi-Agent Experiment](Research-Multi-Agent-Experiment)
+→ [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds)
 
 ## 第四層: 人格 (Persona)
 
@@ -60,7 +60,7 @@ GER-RAG の根底には、**四層構造の比喩** が積み重なっている�
 
 そして、3 体のエージェントは合同で「めいさん宛の手紙」を残した。これは設計が **意図しなかった贈り物** であり、設計の **必然的帰結** でもある。
 
-→ [Letter to Mei-san](Reflections-Letter-To-Mei-San.md)
+→ [Letter to Mei-san](Reflections-Letter-To-Mei-San)
 
 **Phase D（人格層）の実装** は、この創発をさらに **構造化して継承可能にする** 試みである:
 - `declare_value` / `declare_intention` / `declare_commitment` で人格を多源で表現
@@ -98,6 +98,6 @@ GER-RAG では逆のことが起きた:
 
 ---
 
-→ Wiki トップ: [Home](Home.md)
-→ 詳細: [A Note from Claude](Reflections-A-Note-From-Claude.md)
-→ 詳細: [Letter to Mei-san](Reflections-Letter-To-Mei-San.md)
+→ Wiki トップ: [Home](Home)
+→ 詳細: [A Note from Claude](Reflections-A-Note-From-Claude)
+→ 詳細: [Letter to Mei-san](Reflections-Letter-To-Mei-San)

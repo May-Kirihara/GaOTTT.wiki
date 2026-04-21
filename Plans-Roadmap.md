@@ -16,13 +16,13 @@ GER-RAG の Phase 進捗と未実装機能の俯瞰。
 
 **25 ツール** + **11 reflect aspect**
 
-詳細: [MCP Reference Index](MCP-Reference-Index.md)
+詳細: [MCP Reference Index](MCP-Reference-Index)
 
 ## 計画書
 
-- [Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md) — F1〜F7 の機能ロードマップ
-- [Phase D — Persona & Tasks](Plans-Phase-D-Persona-Tasks.md) — 人格層追加の設計
-- [SKILL.md Improvement](Plans-SKILL-MD-Improvement.md) — 二層語彙、パターンカタログ
+- [Backend Phase A/B/C](Plans-Backend-Phase-A-B-C) — F1〜F7 の機能ロードマップ
+- [Phase D — Persona & Tasks](Plans-Phase-D-Persona-Tasks) — 人格層追加の設計
+- [SKILL.md Improvement](Plans-SKILL-MD-Improvement) — 二層語彙、パターンカタログ
 
 ## 未実装 / 検討中
 
@@ -49,10 +49,10 @@ GER-RAG の Phase 進捗と未実装機能の俯瞰。
 - displacement BLOB は 768 次元 float32（3KB/ノード）
 - 既存 DB は起動時に ALTER TABLE で自動マイグレーション（追加列は必ず DEFAULT 付き）
 - MCP ツールのシグネチャ変更は禁止。新引数は必ずオプショナル
-- ベンチ走行時は本番 DB を触らないよう [`isolated benchmark`](Operations-Isolated-Benchmark.md) を使う
+- ベンチ走行時は本番 DB を触らないよう [`isolated benchmark`](Operations-Isolated-Benchmark) を使う
 
 ## 関連
 
-- [Architecture — Overview](Architecture-Overview.md) — 設計判断の表
-- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md) — Phase A〜C 詳細
-- [Plans — Phase D — Persona & Tasks](Plans-Phase-D-Persona-Tasks.md) — Phase D 詳細
+- [Architecture — Overview](Architecture-Overview) — 設計判断の表
+- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C) — Phase A〜C 詳細
+- [Plans — Phase D — Persona & Tasks](Plans-Phase-D-Persona-Tasks) — Phase D 詳細

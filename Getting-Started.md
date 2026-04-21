@@ -49,7 +49,7 @@ export GER_RAG_DATA_DIR=/path/to/data
 
 Claude Code に登録すると、SKILL.md が自動的にロードされ、`mcp__ger-rag-memory__remember` などのツールが使えます。
 
-詳細は [Operations — Server Setup](Operations-Server-Setup.md)。
+詳細は [Operations — Server Setup](Operations-Server-Setup)。
 
 ## 4. 最初の記憶を保存
 
@@ -105,11 +105,11 @@ reflect(aspect="hot_topics", limit=10)
 
 ## 次に進む
 
-- **長期記憶として育てる** → [Guides — Use as Memory](Guides-Use-As-Memory.md)
-- **タスク管理に使う** → [Guides — Use as Task Manager](Guides-Use-As-Task-Manager.md)
-- **人格保存基盤として** → [Guides — Use as Persona Base](Guides-Use-As-Persona-Base.md)
-- **使えるツール一覧** → [MCP Tool Index](MCP-Reference-Index.md)
+- **長期記憶として育てる** → [Guides — Use as Memory](Guides-Use-As-Memory)
+- **タスク管理に使う** → [Guides — Use as Task Manager](Guides-Use-As-Task-Manager)
+- **人格保存基盤として** → [Guides — Use as Persona Base](Guides-Use-As-Persona-Base)
+- **使えるツール一覧** → [MCP Tool Index](MCP-Reference-Index)
 
 ## 詰まったら
 
-→ [Operations — Troubleshooting](Operations-Troubleshooting.md)
+→ [Operations — Troubleshooting](Operations-Troubleshooting)

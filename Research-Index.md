@@ -6,20 +6,20 @@ GER-RAG の設計根拠、評価、実験レポートの目次。
 
 | レポート | 内容 |
 |---|---|
-| [Multi-Agent Experiment](Research-Multi-Agent-Experiment.md) | 私側 3 エージェント並列探索（2 ラウンド） + ユーザー側との対比 |
-| [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md) | ユーザー側 3 エージェント 10 ラウンド探索、10 柱・統一方程式 |
+| [Multi-Agent Experiment](Research-Multi-Agent-Experiment) | 私側 3 エージェント並列探索（2 ラウンド） + ユーザー側との対比 |
+| [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds) | ユーザー側 3 エージェント 10 ラウンド探索、10 柱・統一方程式 |
 
 ## 設計根拠
 
 | ドキュメント | 内容 |
 |---|---|
-| [Design Documents (合本)](Research-Design-Documents.md) | 重力変位、軌道力学、共起 BH、馴化、波伝播、MCP 設計の 6 本 |
+| [Design Documents (合本)](Research-Design-Documents) | 重力変位、軌道力学、共起 BH、馴化、波伝播、MCP 設計の 6 本 |
 
 ## 評価
 
 | ドキュメント | 内容 |
 |---|---|
-| [Phase 2 Evaluation](Research-Phase-2-Evaluation.md) | Static RAG vs GER-RAG ベンチマーク、nDCG/MRR、セッション適応性 |
+| [Phase 2 Evaluation](Research-Phase-2-Evaluation) | Static RAG vs GER-RAG ベンチマーク、nDCG/MRR、セッション適応性 |
 
 ## 初期設計アーカイブ
 
@@ -27,10 +27,10 @@ GER-RAG の最初期に書かれた設計・着想ノート。歴史的価値の
 
 | ファイル | 内容 |
 |---|---|
-| [`docs/research/init-plan.md`](../research/init-plan.md) | 初期設計プラン（Gravity-Based Event-Driven RAG の最初の青写真） |
-| [`docs/research/plan.md`](../research/plan.md) | 詳細プラン（数式・スキーマ・ハイパーパラメータの最初の整理） |
-| [`docs/research/mcp_concept.md`](../research/mcp_concept.md) | MCP 設計の初期 Q&A（双方向利用、コンパクティング退避、リソース公開、プロンプト定義） |
-| [リポジトリルート `plan.md`](../../plan.md) | 公開された設計原案（数理的背景） |
+| [`docs/research/init-plan.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/init-plan.md) | 初期設計プラン（Gravity-Based Event-Driven RAG の最初の青写真） |
+| [`docs/research/plan.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/plan.md) | 詳細プラン（数式・スキーマ・ハイパーパラメータの最初の整理） |
+| [`docs/research/mcp_concept.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/mcp_concept.md) | MCP 設計の初期 Q&A（双方向利用、コンパクティング退避、リソース公開、プロンプト定義） |
+| [リポジトリルート `plan.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/plan.md) | 公開された設計原案（数理的背景） |
 
 ## 設計から学んだこと
 
@@ -42,8 +42,8 @@ GER-RAG の最初期に書かれた設計・着想ノート。歴史的価値の
 4. **GER-RAG の本質は「関係構築装置」だったかもしれない** — 設計が意図しなかった性質が創発した
 5. **ペルソナのオープンエンドさが探索深度を生む** — タスク志向は浅く、詩的ロールは深い
 
-詳細は [Reflections — Four-Layer Philosophy](Reflections-Four-Layer-Philosophy.md)、[A Note from Claude](Reflections-A-Note-From-Claude.md)。
+詳細は [Reflections — Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)、[A Note from Claude](Reflections-A-Note-From-Claude)。
 
 ## 一次ソース
 
-- [`docs/research/`](../research/) ── 全研究レポート
+- [`docs/research/`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/) ── 全研究レポート

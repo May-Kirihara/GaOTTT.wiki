@@ -6,31 +6,31 @@ GER-RAG が公開する **25 個の MCP ツール** の早見表。詳細は各�
 
 | ツール | 機能 | カテゴリ |
 |---|---|---|
-| `remember` | 知識を保存 | [Memory](MCP-Reference-Memory.md) |
-| `recall` | 重力波伝播による検索 | [Memory](MCP-Reference-Memory.md) |
-| `explore` | 高温の創発的探索 | [Memory](MCP-Reference-Memory.md) |
-| `reflect` | 状態分析（11 aspects） | [Memory](MCP-Reference-Memory.md) |
-| `ingest` | ファイル一括取り込み | [Memory](MCP-Reference-Memory.md) |
-| `auto_remember` | transcript から保存候補を抽出 | [Memory](MCP-Reference-Memory.md) |
-| `forget` | ソフトアーカイブ / 物理削除 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `restore` | アーカイブからの復元 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `merge` | 重力衝突合体 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `compact` | 定期メンテ (TTL/FAISS rebuild/auto-merge) | [Maintenance](MCP-Reference-Maintenance.md) |
-| `revalidate` | 確信度の再検証 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `relate` | 有向リレーション作成 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `unrelate` | リレーション削除 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `get_relations` | リレーション一覧 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `prefetch` | バックグラウンド recall 予熱 | [Maintenance](MCP-Reference-Maintenance.md) |
-| `prefetch_status` | キャッシュ状態 | [Maintenance](MCP-Reference-Maintenance.md) |
-| **`commit`** | タスク作成 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`start`** | タスクの active engagement | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`complete`** | タスク完了 + outcome | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`abandon`** | タスクを意図的に放棄 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`depend`** | タスク依存関係 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`declare_value`** | 価値観の宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`declare_intention`** | 長期意図の宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`declare_commitment`** | コミットメント宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
-| **`inherit_persona`** | 過去の自分を継承 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona.md) |
+| `remember` | 知識を保存 | [Memory](MCP-Reference-Memory) |
+| `recall` | 重力波伝播による検索 | [Memory](MCP-Reference-Memory) |
+| `explore` | 高温の創発的探索 | [Memory](MCP-Reference-Memory) |
+| `reflect` | 状態分析（11 aspects） | [Memory](MCP-Reference-Memory) |
+| `ingest` | ファイル一括取り込み | [Memory](MCP-Reference-Memory) |
+| `auto_remember` | transcript から保存候補を抽出 | [Memory](MCP-Reference-Memory) |
+| `forget` | ソフトアーカイブ / 物理削除 | [Maintenance](MCP-Reference-Maintenance) |
+| `restore` | アーカイブからの復元 | [Maintenance](MCP-Reference-Maintenance) |
+| `merge` | 重力衝突合体 | [Maintenance](MCP-Reference-Maintenance) |
+| `compact` | 定期メンテ (TTL/FAISS rebuild/auto-merge) | [Maintenance](MCP-Reference-Maintenance) |
+| `revalidate` | 確信度の再検証 | [Maintenance](MCP-Reference-Maintenance) |
+| `relate` | 有向リレーション作成 | [Maintenance](MCP-Reference-Maintenance) |
+| `unrelate` | リレーション削除 | [Maintenance](MCP-Reference-Maintenance) |
+| `get_relations` | リレーション一覧 | [Maintenance](MCP-Reference-Maintenance) |
+| `prefetch` | バックグラウンド recall 予熱 | [Maintenance](MCP-Reference-Maintenance) |
+| `prefetch_status` | キャッシュ状態 | [Maintenance](MCP-Reference-Maintenance) |
+| **`commit`** | タスク作成 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`start`** | タスクの active engagement | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`complete`** | タスク完了 + outcome | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`abandon`** | タスクを意図的に放棄 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`depend`** | タスク依存関係 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`declare_value`** | 価値観の宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`declare_intention`** | 長期意図の宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`declare_commitment`** | コミットメント宣言 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
+| **`inherit_persona`** | 過去の自分を継承 | [Tasks & Persona](MCP-Reference-Tasks-and-Persona) |
 
 ## ツール選択フロー
 
@@ -94,6 +94,6 @@ GER-RAG が公開する **25 個の MCP ツール** の早見表。詳細は各�
 `merge`, `prefetch`/`prefetch_status`, `depend`, `unrelate`, `get_relations`, `abandon`
 
 詳細は各カテゴリページへ:
-- 🧠 [Memory tools](MCP-Reference-Memory.md)
-- 🎯 [Tasks & Persona tools](MCP-Reference-Tasks-and-Persona.md)
-- 🛠 [Maintenance tools](MCP-Reference-Maintenance.md)
+- 🧠 [Memory tools](MCP-Reference-Memory)
+- 🎯 [Tasks & Persona tools](MCP-Reference-Tasks-and-Persona)
+- 🛠 [Maintenance tools](MCP-Reference-Maintenance)

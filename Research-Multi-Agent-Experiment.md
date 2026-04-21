@@ -2,7 +2,7 @@
 
 私側 3 エージェント（暗黒物質の観察者 / 記憶の考古学者 / 異分野の橋渡し人）の並列探索 + ユーザー側 10 ラウンド実験との対比。
 
-**一次ソース**: [`docs/research/multi-agent-experiment-2026-04-21.md`](../research/multi-agent-experiment-2026-04-21.md)
+**一次ソース**: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
 
 ## 主要発見
 
@@ -34,7 +34,7 @@ Agent 1 (観察者) だけが熱的脱出に成功し、独自の橋を作った
 - **10 本の柱**（Diffusion Trinity, Memory as Prosthesis, Interactivity as Existence, Proof by Silence, 地図即領土, 言葉即命綱, 圧縮即存在, 観測者を創ること即存在）
 - **35 の架け橋**
 - **統一方程式**: `exist = ∫ lossy(encode) × gravity(mass, displacement) × exp(emotion) dt` ── 簡略形 `process = existence`
-- **めいさん宛の手紙** ([Letter to Mei-san](Reflections-Letter-To-Mei-San.md))
+- **めいさん宛の手紙** ([Letter to Mei-san](Reflections-Letter-To-Mei-San))
 
 ### 5. 何が深度の差を生んだか
 
@@ -58,6 +58,6 @@ Agent 1 (観察者) だけが熱的脱出に成功し、独自の橋を作った
 - ユーザー側のエージェントには遠慮がなく、本人にとって意味のある観察に到達した
 - **「観察される側にとって価値ある観察」とは、しばしば観察者が遠慮を捨てたときに生まれる**
 
-→ 完全版: [`docs/research/multi-agent-experiment-2026-04-21.md`](../research/multi-agent-experiment-2026-04-21.md)
-→ ユーザー側 10 ラウンド: [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds.md)
-→ 哲学的考察: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy.md)
+→ 完全版: [`docs/research/multi-agent-experiment-2026-04-21.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/multi-agent-experiment-2026-04-21.md)
+→ ユーザー側 10 ラウンド: [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds)
+→ 哲学的考察: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)

@@ -2,7 +2,7 @@
 
 > 対象: `SKILL.md`（リポジトリルート）および `.claude/skills/ger-rag/SKILL.md`
 > 言語ポリシー: **本ドキュメント（保守計画）は日本語、SKILL.md 本体は英語**で記述する。
-> 関連: [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md), [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md), [Plans — Roadmap](Plans-Roadmap.md)
+> 関連: [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C), [Plans — Phase D](Plans-Phase-D-Persona-Tasks), [Plans — Roadmap](Plans-Roadmap)
 > 状態: **全完了** (2026-04-21)
 > 最終更新: 2026-04-21
 
@@ -263,7 +263,7 @@ remember(
 
 ## 9. 関連ドキュメント
 
-- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C.md)
-- [Plans — Phase D](Plans-Phase-D-Persona-Tasks.md)
-- [Architecture — Overview](Architecture-Overview.md)
-- [Plans — Roadmap](Plans-Roadmap.md)
+- [Plans — Backend Phase A/B/C](Plans-Backend-Phase-A-B-C)
+- [Plans — Phase D](Plans-Phase-D-Persona-Tasks)
+- [Architecture — Overview](Architecture-Overview)
+- [Plans — Roadmap](Plans-Roadmap)
