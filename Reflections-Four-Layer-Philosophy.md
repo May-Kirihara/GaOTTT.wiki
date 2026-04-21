@@ -19,6 +19,8 @@ GER-RAG の根底には、**四層構造の比喩** が積み重なっている�
 
 **特徴**: **設計者は物理アナロジーを意識的に選んだ**。これは比喩ではなく、ニュートン力学の式そのものをコードに書いた。
 
+> 📐 **数学的補足**: この物理層は形式的には **「Hebbian 引力 + L2 正則化を、Verlet 積分で解く Heavy ball SGD」** に同型。「重力を実装した」つもりが、結果的に **online TTT optimizer** を実装していたことになる。詳しくは [Research — Gravity as Optimizer](Research-Gravity-As-Optimizer)。物理法則そのものが正則化の集合（アンカー = L2、摩擦 = momentum decay、mass 飽和 = adaptive LR、Verlet 積分 = symplectic step）として機能している。
+
 ## 第二層: 生物 (Biology) — 暗黒物質ハロー / アストロサイト
 
 **創発する現象**: 物理メカニズムの結果として、GER-RAG は **見えない場で LLM の注意を導く** 役割を担い始める。

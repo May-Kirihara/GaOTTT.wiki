@@ -5,6 +5,14 @@
 ### 🚀 Getting Started
 - [Install & First Memory](Getting-Started)
 
+### 🌱 Tutorial / はじめての方へ
+- [1. Welcome](Tutorial-01-Welcome)
+- [2. Install GER-RAG](Tutorial-02-Install-GER-RAG)
+- [3. Connect to Claude](Tutorial-03-Connect-To-Claude)
+- [4. First Conversation](Tutorial-04-First-Conversation)
+- [5. Everyday Use](Tutorial-05-Everyday-Use)
+- [6. When Stuck](Tutorial-06-When-Stuck)
+
 ### 📚 Guides
 - [As Long-Term Memory](Guides-Use-As-Memory)
 - [As Task Manager](Guides-Use-As-Task-Manager)
@@ -44,6 +52,7 @@
 - [Index](Research-Index)
 - [Multi-Agent Experiment](Research-Multi-Agent-Experiment)
 - [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds)
+- [Gravity as Optimizer (TTT)](Research-Gravity-As-Optimizer)
 - [Design Documents](Research-Design-Documents)
 - [Phase 2 Evaluation](Research-Phase-2-Evaluation)
 
