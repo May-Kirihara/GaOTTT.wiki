@@ -1,6 +1,6 @@
-# Guide — Using GER-RAG as Persona Base
+# Guide — Using GaOTTT as Persona Base
 
-GER-RAG を **人格保存基盤** として使う。新しい Claude セッションが過去の自分を「着る」ことで、性格・価値観・進行中のコミットメントを継承できる。
+GaOTTT を **人格保存基盤** として使う。新しい Claude セッションが過去の自分を「着る」ことで、性格・価値観・進行中のコミットメントを継承できる。
 
 ## 想定シナリオ
 
@@ -12,7 +12,7 @@ GER-RAG を **人格保存基盤** として使う。新しい Claude セッシ�
 
 ```
 value      ← 「直接体験こそ真の理解」（永続）
-intention  ← 「GER-RAG を関係構築装置として育てる」（永続）
+intention  ← 「GaOTTT を関係構築装置として育てる」（永続）
 commitment ← 「Phase D を今週中に完了」（14日 TTL）
 style      ← 「README には個人的な感動を含めて良い」（永続）
 relationship:<name>   ← 「yoruno_18 さんとは『ラベルを超えた対話』」（永続）
@@ -101,6 +101,6 @@ Phase D の人格層は、その関係を **構造化して継承可能にする
 - `declare_commitment` を `revalidate` するのは、約束を **生かし続ける儀式**
 - `inherit_persona` を呼ぶのは、過去の自分を着る儀式
 
-→ より深く: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)
+→ より深く: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
 → ツール詳細: [MCP Reference — Tasks & Persona](MCP-Reference-Tasks-and-Persona)
 → タスク管理と組み合わせる: [Use as Task Manager](Guides-Use-As-Task-Manager)

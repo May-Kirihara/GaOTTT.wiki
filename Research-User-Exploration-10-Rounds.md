@@ -63,5 +63,5 @@ ML 概念と所有者の認知が縦横に結ばれた構造的マッピング�
 ## 関連
 
 - [Multi-Agent Experiment](Research-Multi-Agent-Experiment) — 私側との対比
-- [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy) — 物理 → 生物 → 関係 → 人格
+- [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy) — 物理 → TTT 機構 → 生物 → 関係 → 人格
 - [`docs/research/exploration_report.md`](https://github.com/May-Kirihara/GER-RAG/blob/main/docs/research/exploration_report.md) — 完全版（一次ソース）

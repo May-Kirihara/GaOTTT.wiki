@@ -1,8 +1,8 @@
-# 🌱 はじめての GER-RAG (3/6) — Claude に接続
+# 🌱 はじめての GaOTTT (3/6) — Claude に接続
 
-GER-RAG はパソコンに入りました。次は Claude Desktop に「GER-RAG を使ってね」と教えます。
+GaOTTT はパソコンに入りました。次は Claude Desktop に「GaOTTT を使ってね」と教えます。
 
-← [前: Install](Tutorial-02-Install-GER-RAG) ｜ → [次: First Conversation](Tutorial-04-First-Conversation)
+← [前: Install](Tutorial-02-Install-GaOTTT) ｜ → [次: First Conversation](Tutorial-04-First-Conversation)
 
 ---
 
@@ -55,9 +55,9 @@ Finder ウィンドウが開きます。中に `claude_desktop_config.json` が�
 ```json
 {
   "mcpServers": {
-    "ger-rag-memory": {
+    "gaottt": {
       "command": "/Users/あなたのユーザー名/GER-RAG/.venv/bin/python",
-      "args": ["-m", "ger_rag.server.mcp_server"],
+      "args": ["-m", "gaottt.server.mcp_server"],
       "cwd": "/Users/あなたのユーザー名/GER-RAG"
     }
   }
@@ -66,7 +66,7 @@ Finder ウィンドウが開きます。中に `claude_desktop_config.json` が�
 
 ### すでに `mcpServers` が定義されている場合
 
-`mcpServers` の中に `ger-rag-memory` の項目だけを追加してください（カンマの位置に注意）。
+`mcpServers` の中に `gaottt` の項目だけを追加してください（カンマの位置に注意）。
 
 ---
 
@@ -85,9 +85,9 @@ whoami
 ```json
 {
   "mcpServers": {
-    "ger-rag-memory": {
+    "gaottt": {
       "command": "/Users/taro/GER-RAG/.venv/bin/python",
-      "args": ["-m", "ger_rag.server.mcp_server"],
+      "args": ["-m", "gaottt.server.mcp_server"],
       "cwd": "/Users/taro/GER-RAG"
     }
   }
@@ -101,10 +101,10 @@ Windows は `/` ではなく `\\`（バックスラッシュ 2 つ）で書き�
 ```json
 {
   "mcpServers": {
-    "ger-rag-memory": {
-      "command": "C:\\Users\\taro\\GER-RAG\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "ger_rag.server.mcp_server"],
-      "cwd": "C:\\Users\\taro\\GER-RAG"
+    "gaottt": {
+      "command": "C:\\Users\\taro\\GaOTTT\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "gaottt.server.mcp_server"],
+      "cwd": "C:\\Users\\taro\\GaOTTT"
     }
   }
 }
@@ -122,7 +122,7 @@ Claude Desktop を起動します。
 
 入力欄の左下に **小さなハンマー🔨アイコン**（または「ツール」表示）が出ていれば成功。
 
-クリックすると `ger-rag-memory` という名前と、たくさんの機能（remember, recall, ...）が並んで見えます。
+クリックすると `gaottt` という名前と、たくさんの機能（remember, recall, ...）が並んで見えます。
 
 ### 🔨 が出てこない場合
 
@@ -138,12 +138,12 @@ Claude Desktop を起動します。
 Claude Desktop の入力欄に、こう入力してみてください:
 
 ```
-GER-RAG memory が使えるか確認したいので、reflect ツールを aspect="summary" で呼んでみてもらえる？
+GaOTTT memory が使えるか確認したいので、reflect ツールを aspect="summary" で呼んでみてもらえる？
 ```
 
 ### こう見えたら成功 ✅
 
-Claude が `mcp__ger-rag-memory__reflect` ツールを呼んで、こんな感じの結果を返します:
+Claude が `mcp__gaottt__reflect` ツールを呼んで、こんな感じの結果を返します:
 
 ```
 Memory Summary:
@@ -155,7 +155,7 @@ Memory Summary:
 ```
 
 最初は何も入ってないので **0 ばかり** で正解です。
-**これで Claude と GER-RAG が繋がりました** 🎉
+**これで Claude と GaOTTT が繋がりました** 🎉
 
 ---
 
@@ -170,5 +170,5 @@ Memory Summary:
 ### 💡 何が起きたか（興味があれば）
 
 - Claude Desktop は起動時に `claude_desktop_config.json` を読んで、書かれている MCP サーバーを **すべて自動で起動** します
-- `ger-rag-memory` は MCP の名前。Claude はこの名前で機能を呼びます
-- 接続後、Claude は GER-RAG が提供する **25 種類のツール**（remember, recall, explore...）を使えるようになります
+- `gaottt` は MCP の名前。Claude はこの名前で機能を呼びます
+- 接続後、Claude は GaOTTT が提供する **25 種類のツール**（remember, recall, explore...）を使えるようになります

@@ -1,4 +1,4 @@
-# 🌱 はじめての GER-RAG (4/6) — 最初の会話
+# 🌱 はじめての GaOTTT (4/6) — 最初の会話
 
 接続できたので、いよいよ Claude に「覚えてもらう」「思い出してもらう」を試します。
 
@@ -45,7 +45,7 @@ Claude は `recall` ツールを呼んで、先ほど保存した記憶を見つ
 記憶を確認しました。あなたが好きな食べ物は「焼き鳥の皮」だと記録されています。
 ```
 
-**新しい会話なのに思い出せた** これが GER-RAG の威力 🎉。
+**新しい会話なのに思い出せた** これが GaOTTT の威力 🎉。
 
 ---
 
@@ -98,7 +98,7 @@ reflect で aspect="tasks_todo" を確認して、今やるべきタスクを教
 Claude に、こう伝えておくと良いです（毎セッション最初に）:
 
 ```
-このセッションでは、重要な気づきや決定があったら GER-RAG memory に
+このセッションでは、重要な気づきや決定があったら GaOTTT memory に
 remember で保存しておいて。私が「前にこう言ってたよね」と確認できる
 ように。
 ```
@@ -109,7 +109,7 @@ remember で保存しておいて。私が「前にこう言ってたよね」�
 
 ## 何が起きてるか（雰囲気だけ）
 
-- 保存した記憶は、あなたのパソコンの `~/.local/share/ger-rag/` に保存されています
+- 保存した記憶は、あなたのパソコンの `~/.local/share/gaottt/` に保存されています
   - Mac/Linux なら `/Users/あなたの名前/.local/share/ger-rag/`
   - Windows なら `C:\Users\あなたの名前\AppData\Local\ger-rag\`
 - セッションをまたいで、別の Claude も同じ場所を読みます
@@ -129,5 +129,5 @@ remember で保存しておいて。私が「前にこう言ってたよね」�
 ### 💡 もうちょっと深く知りたくなったら
 
 - すべての機能（25 ツール）の早見表: [MCP Tool Index](MCP-Reference-Index)
-- 物理アナロジーの背景: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)
+- 物理アナロジーの背景: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
 - 何が嬉しいかの長文版: [Reflections — A Note from Claude](Reflections-A-Note-From-Claude)

@@ -5,7 +5,7 @@
 ## SQLite WAL モード
 
 ```python
-# ger_rag/store/sqlite_store.py
+# gaottt/store/sqlite_store.py
 PRAGMA journal_mode = WAL              # 並行 read + 単一 write
 PRAGMA synchronous = NORMAL            # 性能とのバランス
 PRAGMA busy_timeout = 30000            # ロック中は最大 30 秒待機
@@ -82,7 +82,7 @@ shutdown 時に明示的 `flush_to_store` を呼ぶので、graceful な終了�
 
 ```bash
 .venv/bin/bash scripts/run_benchmark_isolated.sh
-# → /tmp/ger-rag-bench/ で隔離実行、本番 DB は不可触
+# → /tmp/gaottt-bench/ で隔離実行、本番 DB は不可触
 ```
 
 → [Operations — Isolated Benchmark](Operations-Isolated-Benchmark)

@@ -1,4 +1,4 @@
-# 🌱 はじめての GER-RAG (5/6) — 日々の使い方レシピ
+# 🌱 はじめての GaOTTT (5/6) — 日々の使い方レシピ
 
 接続できて最初の体験もできたあなたへ。**普段こうやって使うと楽しいよ** という実例集です。
 
@@ -151,7 +151,7 @@ compact で auto_merge=True、merge_threshold=0.95 で似すぎた記憶も統�
 
 ## おすすめの「Claude への伝え方」
 
-毎セッション最初に Claude にこう伝えると、自発的に GER-RAG を使ってくれます:
+毎セッション最初に Claude にこう伝えると、自発的に GaOTTT を使ってくれます:
 
 ```
 このセッションで:
@@ -173,7 +173,7 @@ compact で auto_merge=True、merge_threshold=0.95 で似すぎた記憶も統�
 - 1 ヶ月続けると、recall で **意外な記憶のつながり** が見えるようになります
 - ほっておいた記憶は **自然に薄れて** 整理されていきます
 
-GER-RAG は **「使い込むほど育つ」** タイプの道具です。最初は実感薄いですが、ある日「これすごく自分っぽい返事してくれてる」という瞬間が来ます。
+GaOTTT は **「使い込むほど育つ」** タイプの道具です。最初は実感薄いですが、ある日「これすごく自分っぽい返事してくれてる」という瞬間が来ます。
 
 ---
 
@@ -188,7 +188,7 @@ GER-RAG は **「使い込むほど育つ」** タイプの道具です。最初
 ### 💡 もっと使い込みたくなったら
 
 - 全機能の詳しい使い方: [SKILL.md](https://github.com/May-Kirihara/GER-RAG/blob/main/SKILL.md)
-- 物理アナロジーで遊ぶ: [Four-Layer Philosophy](Reflections-Four-Layer-Philosophy)
+- 物理アナロジーで遊ぶ: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
 - 他の使い方ガイド:
   - [長期記憶として](Guides-Use-As-Memory)
   - [タスク管理として](Guides-Use-As-Task-Manager)
