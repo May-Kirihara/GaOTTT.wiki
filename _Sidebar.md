@@ -10,7 +10,7 @@
 ### 🌱 Tutorial / はじめての方へ
 - [1. Welcome](Tutorial-01-Welcome)
 - [2. Install GaOTTT](Tutorial-02-Install-GaOTTT)
-- [3. Connect to Claude](Tutorial-03-Connect-To-Claude)
+- [3. Connect Your Client](Tutorial-03-Connect-Your-Client)
 - [4. First Conversation](Tutorial-04-First-Conversation)
 - [5. Everyday Use](Tutorial-05-Everyday-Use)
 - [6. When Stuck](Tutorial-06-When-Stuck)
