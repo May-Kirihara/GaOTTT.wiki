@@ -43,6 +43,7 @@ REST API は [REST API Reference](REST-API-Reference)。
 |---|---|
 | サーバー起動・MCP 登録 | [Operations — Server Setup](Operations-Server-Setup) |
 | ハイパーパラメータ調整 | [Operations — Tuning](Operations-Tuning) |
+| アップグレード時の data migration | [Operations — Migration](Operations-Migration) |
 | 定期メンテナンス | [Operations — Compact & Backup](Operations-Compact-And-Backup) |
 | ベンチマーク（本番 DB を触らずに） | [Operations — Isolated Benchmark](Operations-Isolated-Benchmark) |
 | 詰まったとき | [Operations — Troubleshooting](Operations-Troubleshooting) |

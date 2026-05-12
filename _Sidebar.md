@@ -40,6 +40,7 @@
 ### ⚙ Operations
 - [Server Setup](Operations-Server-Setup)
 - [Tuning](Operations-Tuning)
+- [Migration (upgrade)](Operations-Migration)
 - [Compact & Backup](Operations-Compact-And-Backup)
 - [Isolated Benchmark](Operations-Isolated-Benchmark)
 - [Troubleshooting](Operations-Troubleshooting)
@@ -48,6 +49,12 @@
 - [Roadmap](Plans-Roadmap)
 - [Backend Phase A/B/C](Plans-Backend-Phase-A-B-C)
 - [Phase D — Persona & Tasks](Plans-Phase-D-Persona-Tasks)
+- [Phase G — Memory Genesis](Plans-Phase-G-Memory-Genesis)
+- [Phase H — Wave Seed Redesign](Plans-Phase-H-Wave-Seed-Redesign)
+- [Phase I — Free Star Movement](Plans-Phase-I-Free-Star-Movement)
+- [Phase J — Persona-Anchored Retrieval](Plans-Phase-J-Persona-Anchored-Retrieval)
+- [Phase K — Stellar Supernova Cohort](Plans-Phase-K-Stellar-Supernova-Cohort)
+- [Phase L — Hybrid Retrieval](Plans-Phase-L-Hybrid-Retrieval)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 
 ### 🔬 Research
