@@ -55,6 +55,7 @@
 - [Phase J — Persona-Anchored Retrieval](Plans-Phase-J-Persona-Anchored-Retrieval)
 - [Phase K — Stellar Supernova Cohort](Plans-Phase-K-Stellar-Supernova-Cohort)
 - [Phase L — Hybrid Retrieval](Plans-Phase-L-Hybrid-Retrieval)
+- [Phase M — Mass Conservation](Plans-Phase-M-Mass-Conservation)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 
 ### 🔬 Research
