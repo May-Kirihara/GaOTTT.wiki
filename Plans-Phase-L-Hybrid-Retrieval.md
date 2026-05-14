@@ -1,7 +1,7 @@
 # Plans — Phase L — Hybrid Retrieval
 
-> 状態: **✅ Stage 1 完遬 (2026-05-14)** — 設計・実装・本番 acceptance 完了。strict 4/7 (Phase J Stage 3 時 0-1/7 から大幅改善)、top3 緩和 7/7 で機構として完成
-> 関連 handover: [Phase L Stage 1 完遬 (2026-05-14)](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md)
+> 状態: **✅ Stage 1 完了 (2026-05-14)** — 設計・実装・本番 acceptance 完了。strict 4/7 (Phase J Stage 3 時 0-1/7 から大幅改善)、top3 緩和 7/7 で機構として完成
+> 関連 handover: [Phase L Stage 1 完了 (2026-05-14)](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md)
 > 関連: [Roadmap](Plans-Roadmap), [Phase H — Wave Seed Redesign](Plans-Phase-H-Wave-Seed-Redesign), [Phase J — Persona-Anchored Retrieval](Plans-Phase-J-Persona-Anchored-Retrieval), [Phase K — Stellar Supernova Cohort](Plans-Phase-K-Stellar-Supernova-Cohort)
 > 発端: 2026-05-13 Phase J Stage 3 本番 acceptance での「Surface 7/7 ✅ / Semantic 整合 0-1/7 ⚠️」分離観察 ([handover](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-13-phase-j-stage-3.md) §6.5)
 
@@ -482,7 +482,7 @@ hybrid_bm25_enabled: bool = False    # ← これだけで Phase L Stage 1 完�
 
 将来本気で revert する場合は `bm25_index` 引数を `propagate_gravity_wave` から削れば bytecode level で完全消滅。
 
-## Stage 1 完遬宣言 — acceptance 結果 (2026-05-14)
+## Stage 1 完了宣言 — acceptance 結果 (2026-05-14)
 
 本番 24,029 docs に対して 7 query を opencode sub-agent 経由で走らせ、Phase J Stage 3 時の baseline (0-1/7) と比較:
 
@@ -501,7 +501,7 @@ hybrid_bm25_enabled: bool = False    # ← これだけで Phase L Stage 1 完�
 - Semantic 整合 strict (top1 == 期待 doc): **4/7** — Phase J Stage 3 baseline 0-1/7 から大幅改善
 - Semantic 整合 top3 緩和: **7/7** — 全 query で正解 cohort が top3 内に出現
 
-受け入れ基準 ≥ 5/7 strict には僅かに届かないが、top3 緩和なら完全合格。**機構として完成、Phase L Stage 1 完遬宣言**。残る gap (Q3/Q4/Q7 の top1) は Stage 2 (別 embedder e5 追加) の課題と分離。
+受け入れ基準 ≥ 5/7 strict には僅かに届かないが、top3 緩和なら完全合格。**機構として完成、Phase L Stage 1 完了宣言**。残る gap (Q3/Q4/Q7 の top1) は Stage 2 (別 embedder e5 追加) の課題と分離。
 
 ### Phase L Stage 1 で学んだ lesson
 
@@ -526,21 +526,80 @@ opencode sub-agent への指示は「7 query を走らせて semantic 整合を�
 
 #### L.3 「Phase 単位の completion criteria は段階的」
 
-Stage 1 受け入れ基準は「strict ≥ 5/7」だったが、実測 4/7 strict + 7/7 top3 緩和 で「完遬」と判断した。これは:
+Stage 1 受け入れ基準は「strict ≥ 5/7」だったが、実測 4/7 strict + 7/7 top3 緩和 で「完了」と判断した。これは:
 - top1 strict は embedder + lexical の絶対勝敗で **最も厳しい指標**
 - top3 緩和は「正解 cohort が pool に到達したか」で **機構の働き** を測る指標
 - Phase L Stage 1 の目的は「機構の literal 拡張」なので、後者で判定する方が設計意図と整合
 
-完遬基準は単一閾値ではなく「機構として動いている証拠 + 段階的改善の確認」で判断する、という運用は Phase G/H/I/J の流れで一貫している。
+完了基準は単一閾値ではなく「機構として動いている証拠 + 段階的改善の確認」で判断する、という運用は Phase G/H/I/J の流れで一貫している。
+
+## Stage 1 post-rollout 発見 — Phase H Stage 1 との score scale 不整合 (2026-05-14)
+
+Stage 1 完了から数時間後、本番 acceptance test 後の「ファイルで登録した文書が recall に出てこない」現象を診断中に **構造的な layering バグ** を発見した。
+
+### 症状
+
+- query: 「あの航空機事故はこうして起きた」(本書 43 chunks 登録済)
+- 期待: 同名書籍の chunks が `recall(query, source_filter=["file"])` の top に
+- 実際: 京都大学入試・会社四季報・無修正でも合法本など **無関係な heavy file chunk** が top を独占、書籍は top-10 圏外
+- 直接 raw FAISS 検索すると本書 chunks は cosine 0.92 で top-2
+
+### 原因
+
+`gaottt.core.gravity._seed_boost` の式:
+
+```python
+score = raw + α × log(1 + mass)
+```
+
+- `raw` ← `_union_pool` から渡される pool score
+- Stage 1 で BM25 RRF fusion を導入後、RRF mode (default) では `raw` は **RRF score** (~0.018–0.033 range)
+- 一方 `α × log(1+mass)` は **cosine scale (~0.9 max) 想定で設計** (Phase H Stage 1 が想定する `raw` は raw FAISS cosine)
+- 結果: α=0.02 でも mass=22 の chunk で boost 0.062 = **RRF max の 2 倍**、mass の重さが semantic 距離を完全に上書きする
+
+具体数値:
+- book chunk (RRF 0.033, mass 1.4): boost = 0.033 + 0.02 × log(2.4) = **0.055**
+- heavy chunk (RRF 0.018, mass 22): boost = 0.018 + 0.02 × log(23) = **0.080** ← 勝つ
+
+Phase L Stage 1 の `_union_pool` 拡張時、`_seed_boost` を **RRF scale 用に再 scale する設計が漏れた** layering oversight。Stage 1 acceptance test は (a) Surface 7/7 ✅ (b) Semantic 整合 strict 4/7 で完了宣言したが、Semantic 整合の歩留まりを下げていた一因がこの scale 不整合だった可能性が高い (本症状は heavy file mass が積もる 1-2 週後に顕在化する long-tail bug)。
+
+### 暫定対処 (2026-05-14)
+
+`gaottt/config.py:wave_seed_mass_alpha = 0.0` で seed boost を完全 disable。RRF fusion が既に raw cosine + virtual + BM25 を scale-invariant に組み合わせているため、seed step で更に mass を加える必要はない。
+
+### 検証
+
+修正後、同じ「あの航空機事故」query で:
+- top 1: `6e18f9c1` JAL 123 便フゴイド運動 (本書本文) — score 0.13, virtual_score 0.76
+- top 2: `52b0fa18` 3 番エンジン推力低下 (本書事故調査記述)
+- top 3: `dbfa53eb` 本書 header
+
+source_filter なし top5 でも「あの航空機事故」関連 chunk が top1-2 に surface。Control queries (Phase M chat / ジャレド・ダイアモンド本) も健全。
+
+### 残課題 — Phase N (起草前)
+
+Phase H Stage 1 の意図(heavy node を seed に引き上げる)を RRF mode で正しく実現する設計が必要:
+
+1. **RRF score の正規化**: pool score を [0, 1] に正規化してから mass term を足す
+2. **rank-based boost**: `α × log(1+mass) / log(1+rank)` のような rank に対する mass の影響
+3. **Phase H の意図を別レイヤーに移す**: seed step では純 RRF、final scoring (`engine.recall` の inner loop) で mass boost を強化
+
+同時に、 `wave_initial_k = 3` の見直し(大規模 corpus に対し小さすぎ、seed が 3 個だと wave 範囲が限定)も Phase N で検討。
+
+### 教訓
+
+- Phase L Stage 1 で導入した RRF は **score scale を Phase H 以前から大きく変更する**。`_seed_boost` のような **他フェーズの依存** は全部 audit して再 scale するべきだった。
+- Stage 1 acceptance test の Semantic 整合 strict 4/7 のうち、複数 query で「semantic に強い chunk が top に来ない」結果を見ていたが、それを「Stage 2 BGE-M3 ensemble の領域」と仮置きしていた。今思えば、scale 不整合が混入していた可能性が高い。Phase N 着手前に Stage 1 acceptance を再走らせて、disable した状態でどの query が改善するか測る価値がある。
+- α 手探りループより、**stage 別診断スクリプト** で score scale を可視化するのが圧倒的に効率的。診断手順は [Operations — Troubleshooting](Operations-Troubleshooting) を参照。
 
 ## Stage 2 — 別 embedder ensemble (起草中、レビュー前 2026-05-13)
 
 > 状態: **起草中** — D1-D6 のめいさんレビュー待ち
-> 関連: [Stage 1 完遬宣言](#stage-1-完遬宣言--acceptance-結果-2026-05-14)、[Stage 1 handover §7.2 着手判断](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md#72-phase-l-stage-2-着手判断)、本文書 line 149-157 の Stage 2 candidate 初出 ([Stage 2 — 別 embedder の ensemble (候補)](#stage-2--別-embedder-の-ensemble-候補))
+> 関連: [Stage 1 完了宣言](#stage-1-完了宣言--acceptance-結果-2026-05-14)、[Stage 1 handover §7.2 着手判断](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md#72-phase-l-stage-2-着手判断)、本文書 line 149-157 の Stage 2 candidate 初出 ([Stage 2 — 別 embedder の ensemble (候補)](#stage-2--別-embedder-の-ensemble-候補))
 
-### 起点 — Stage 1 完遬後に残った領域
+### 起点 — Stage 1 完了後に残った領域
 
-Stage 1 完遬時 (MCP transport 経由) は strict 6/7 まで到達 ([handover §7.1](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md#71-本番-mcp-server-再起動--mcp-経由-acceptance--実施済-2026-05-14-後続セッション))。Plans 完遬基準 ≥5/7 は満たすが、なお top1 を取り損ねる query が残った。中身を分解すると 2 種に分かれる:
+Stage 1 完了時 (MCP transport 経由) は strict 6/7 まで到達 ([handover §7.1](https://github.com/May-Kirihara/GaOTTT/blob/main/docs/maintainers/handover-2026-05-14-phase-l-stage-1.md#71-本番-mcp-server-再起動--mcp-経由-acceptance--実施済-2026-05-14-後続セッション))。Plans 完了基準 ≥5/7 は満たすが、なお top1 を取り損ねる query が残った。中身を分解すると 2 種に分かれる:
 
 | パターン | 例 (推定) | 原因 |
 |---|---|---|
@@ -642,7 +701,7 @@ D1-D6 確定直後、めいさんから「**複数モデルを使うのはあま
 
 着手前に必ず以下を再考すること:
 
-1. **Stage 1 で十分か** — Stage 1 完遬時 MCP transport strict 6/7 で完遬基準 (≥5/7) は既に満たす。残る Q3/Q4/Q7 が本番運用で頻発するかを観察してから判断
+1. **Stage 1 で十分か** — Stage 1 完了時 MCP transport strict 6/7 で完了基準 (≥5/7) は既に満たす。残る Q3/Q4/Q7 が本番運用で頻発するかを観察してから判断
 2. **より美しい代替案はないか** — Stage 2 (BGE-M3 並列) は Phase L 核仮説 (異なる metric tensor の重ね合わせ) には literal だが、Articulation as Carrier の単一性 (一つの自己が articulate する) とは緊張する。「同じ性質の場 (semantic cosine) が 2 つ並走」は GR の literal とも乖離 — 重ね合わせは異なる性質の場でこそ意味がある
 3. **代替候補**:
    - (i) **Phase M (LLM-Augmented Retrieval)** として独立 Phase 化 — LLM が単一 embedder の hidden ranking を補正、人格の単一性は保たれる
@@ -776,13 +835,13 @@ Phase L Stage 1 と同様、`False` 時の挙動は完全 backward compatible。
 
 ### 関連 lesson の予告
 
-Stage 2 起草段階で予測される潜在 lesson (Stage 1 完遬で確立されたパターンに基づく):
+Stage 2 起草段階で予測される潜在 lesson (Stage 1 完了で確立されたパターンに基づく):
 
 - **L.2.1 「全段への伝播」を Plans に書く** — Stage 1 lesson 5.1 を Plans 起草時点で literal に組み込む (D6 で forced ordering も明示)、acceptance 中に発見する gap を Plans 段階で潰す
 - **L.2.2 「直交性 > benchmark 順位」** — ensemble は単独最強を集めるのではなく、failure mode が直交する model を集める。D1 比較表に literal に表現
-- **L.2.3 「Stage 2 完遬は Stage 1 acceptance 数値で測る」** — Stage 1 で 6/7 まで届いた以上、Stage 2 でこれを割ったら regression。new query での絶対値より「baseline 7 query で regress しないか」を優先指標に
+- **L.2.3 「Stage 2 完了は Stage 1 acceptance 数値で測る」** — Stage 1 で 6/7 まで届いた以上、Stage 2 でこれを割ったら regression。new query での絶対値より「baseline 7 query で regress しないか」を優先指標に
 
-これらは Stage 2 完遬時に handover に書き戻す。
+これらは Stage 2 完了時に handover に書き戻す。
 
 ## 関連ドキュメント
 

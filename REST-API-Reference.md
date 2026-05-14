@@ -93,6 +93,7 @@ ReDoc: http://localhost:8000/redoc
 | GET | `/graph` | 共起グラフ確認 |
 | POST | `/reset` | 全動的状態リセット（**REST 専用**、MCP からは呼べない） |
 | POST | `/admin/reset_masses` | Phase M Stage 1 maintainer-only — mass のみ既定 1.0 にリセット（**REST 専用**、MCP からは呼べない） |
+| POST | `/admin/warm_displacement` | Phase M follow-up — `displacement = velocity` を 1 step 種付け（M004 直後の coverage gap を即時解消、**REST 専用**） |
 
 ---
 
@@ -311,11 +312,20 @@ prefetch キャッシュ/pool の統計。
 
 ### POST /ingest
 
-ディレクトリ or ファイルを一括読み込み。
+ディレクトリ or ファイルを一括読み込み。MCP `ingest` ツールと同じ service を経由する（[Operations — Ingestion](Operations-Ingestion)）。
 
 ```json
-{"path": "/path/to/dir", "source": "notes", "recursive": true, "pattern": "*.md,*.txt", "chunk_size": 2000}
+{
+  "path": "/path/to/dir",
+  "source": "notes",
+  "recursive": true,
+  "pattern": "*.md,*.txt",
+  "chunk_size": 2000,
+  "include_tool_results": false
+}
 ```
+
+対応形式: `.md` / `.txt` / `.csv` / `.jsonl`（Claude Code チャット履歴）。`include_tool_results` は `.jsonl` のみ意味を持ち、`true` で `tool_result` の生 stdout を exchange 本文に追記する（既定 `false`）。チャット履歴を流すときは `pattern="*.jsonl"`, `source="claude-code"` が定番。
 
 **レスポンス 200**: `{path, ingested, skipped, found}`
 
@@ -454,6 +464,24 @@ Phase M Stage 1 maintainer-only — **mass のみ** を `value`（既定 1.0）�
 **レスポンス**: `{"nodes_reset": 23012, "value": 1.0}`
 
 **用途**: Mass Conservation 規則 (`mass_conservation_enabled=True`) を本番 DB にロールアウトする時の一回限り操作。旧規則下で蓄積した chunk 内輪取引 inflation を一度ゼロにしてから新規則で観察する。**走らせる前に他 MCP / REST プロセスを停止し DB backup を取ること**（write-behind 上書き罠）。詳細: [Plans — Phase M](Plans-Phase-M-Mass-Conservation) §11.2 / CLI: `scripts/reset_masses.py --apply`。
+
+### POST /admin/warm_displacement
+
+Phase M follow-up — `displacement = velocity` を 1 orbital timestep ぶん一括 seed。M004 (cosmic-bang) は velocity を全 active node に書くが displacement は NULL のまま残し、dream loop が ~20h かけて埋める設計だった。サーバー再起動を挟むと埋まりきらず「velocity arrow はあるのに位置が動かない」状態が続くため、それを一発で解消するためのエンドポイント。MCP 非露出。
+
+**リクエスト**: `{"overwrite": false}`（既定）。`overwrite=true` で displacement が既に非ゼロのノードも上書き。
+
+**レスポンス**:
+```json
+{
+  "seeded": 14865,
+  "skipped_no_velocity": 0,
+  "skipped_already_displaced": 9186,
+  "active_total": 24051
+}
+```
+
+**用途**: M004 直後 (または M005 の代替として live server に対して実行する場合)。既定 `overwrite=false` は冪等で、追加の dream tick 蓄積を壊さない。`overwrite=true` は M002/M004 直後の cold cosmos を完全 reseed したい時のみ使う（destructive）。同等の効果を migration ledger に記録したい場合は `scripts/migrate.py --apply --step M005`。
 
 ---
 

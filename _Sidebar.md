@@ -40,9 +40,11 @@
 ### ⚙ Operations
 - [Server Setup](Operations-Server-Setup)
 - [Tuning](Operations-Tuning)
+- [Ingestion (files & chat history)](Operations-Ingestion)
 - [Migration (upgrade)](Operations-Migration)
 - [Compact & Backup](Operations-Compact-And-Backup)
 - [Isolated Benchmark](Operations-Isolated-Benchmark)
+- [Performance Testing (7-tier)](Operations-Performance-Testing)
 - [Troubleshooting](Operations-Troubleshooting)
 
 ### 🗺 Plans
@@ -63,6 +65,7 @@
 - [Multi-Agent Experiment](Research-Multi-Agent-Experiment)
 - [User Exploration (10 Rounds)](Research-User-Exploration-10-Rounds)
 - [Gravity as Optimizer (TTT)](Research-Gravity-As-Optimizer)
+- [Muon as Thought Experiment](Research-Muon-Thought-Experiment)
 - [Design Documents](Research-Design-Documents)
 - [Phase 2 Evaluation](Research-Phase-2-Evaluation)
 
