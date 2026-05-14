@@ -58,6 +58,7 @@
 - [Phase K — Stellar Supernova Cohort](Plans-Phase-K-Stellar-Supernova-Cohort)
 - [Phase L — Hybrid Retrieval](Plans-Phase-L-Hybrid-Retrieval)
 - [Phase M — Mass Conservation](Plans-Phase-M-Mass-Conservation)
+- [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 
 ### 🔬 Research
