@@ -20,10 +20,12 @@
 - [As Task Manager](Guides-Use-As-Task-Manager)
 - [As Persona Base](Guides-Use-As-Persona-Base)
 - [Multi-Agent Setup](Guides-Multi-Agent)
+- [Per-Project DBs](Guides-Per-Project-DBs)
+- [Ambient Recall](Guides-Ambient-Recall)
 - [Visualization](Guides-Visualization)
 
 ### 🛠 MCP Reference
-- [Tool Index (25)](MCP-Reference-Index)
+- [Tool Index (26)](MCP-Reference-Index)
 - [Memory Tools](MCP-Reference-Memory)
 - [Tasks & Persona](MCP-Reference-Tasks-and-Persona)
 - [Maintenance Tools](MCP-Reference-Maintenance)
@@ -60,6 +62,8 @@
 - [Phase M — Mass Conservation](Plans-Phase-M-Mass-Conservation)
 - [Phase N candidate β — Mass Evaporation](Plans-Phase-N-Mass-Evaporation)
 - [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
+- [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
+- [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 
 ### 🔬 Research
