@@ -64,6 +64,7 @@
 - [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
 - [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
 - [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
+- [Query as Mass Distribution](Plans-Query-Mass-Distribution)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 
 ### 🔬 Research
