@@ -16,6 +16,7 @@ GaOTTT は **MCP (Model Context Protocol)** を話すので、MCP 対応クラ�
 | **Claude Code** | CLI でコーディングエージェントとして使っている | [B. Claude Code](#b-claude-code) |
 | **OpenCode** | `opencode` で OSS なコーディング CLI を使っている | [C. OpenCode](#c-opencode) |
 | **OpenClaw** | メッセージング経由のパーソナル AI アシスタント | [D. OpenClaw](#d-openclaw) |
+| **Codex CLI** | OpenAI の `codex` CLI でコーディングエージェントを使っている | [E. Codex CLI](#e-codex-cli) |
 
 迷ったら **Claude Desktop** が一番セットアップが簡単です。
 
@@ -224,6 +225,81 @@ OpenClaw はセッション開始時にスキルをスキャンするので、**
 OpenClaw エージェントに「GaOTTT のツール使える？」と聞いて、`remember` / `recall` などが呼べる応答が返れば成功。
 
 → 次のステップへ
+
+---
+
+## E. Codex CLI
+
+OpenAI Codex CLI (https://github.com/openai/codex) は `~/.codex/config.toml`（または プロジェクト直下の `.codex/config.toml`）の `[mcp_servers.<name>]` セクションで MCP サーバーを登録します。CLI からワンライナーで追加するか、設定ファイルを直接編集するか、どちらも可能。
+
+### 方法 1: `codex mcp add`（推奨、ワンライナー）
+
+**macOS / Linux**
+
+```bash
+codex mcp add gaottt -- "$HOME/GaOTTT/.venv/bin/python" -m gaottt.server.mcp_server
+```
+
+**Windows PowerShell**
+
+```powershell
+codex mcp add gaottt -- "$HOME\GaOTTT\.venv\Scripts\python.exe" -m gaottt.server.mcp_server
+```
+
+### 方法 2: `~/.codex/config.toml` を直接編集
+
+`~/.codex/config.toml` を開いて以下を追記（`python のフルパス` は先ほど控えたものに置き換え）:
+
+```toml
+[mcp_servers.gaottt]
+command = "python のフルパス"
+args = ["-m", "gaottt.server.mcp_server"]
+# データを別の場所に置きたい場合だけ:
+# env = { GAOTTT_DATA_DIR = "/your/path" }
+# 初回起動で RURI モデルロードに ~30s 掛かるので default の 10s では足りない場合:
+# startup_timeout_sec = 60
+```
+
+保存したら Codex CLI を再起動。
+
+### 3. SKILL.md の取り扱い（推奨）
+
+GaOTTT の `SKILL.md`（「いつ・どう gaottt ツールを呼ぶか」のプロトコル仕様）は **MCP の `instructions` フィールド経由でランタイムに自動配信されます** — Claude Code / Claude Desktop / OpenCode と同じ仕組みで、Codex CLI 側でも追加配置なしで読まれます。
+
+Codex CLI の **AGENTS.md** 経由で常時文脈に乗せたい（プロンプトレベルで強く意識させたい）場合は、以下のどちらか:
+
+**(a) リポジトリ単位で読ませる** — GaOTTT を呼ぶプロジェクトの直下に `AGENTS.md` を置き、SKILL.md を参照:
+
+```bash
+cat > AGENTS.md <<'EOF'
+# Agent Instructions
+
+このリポジトリで作業する際は、長期記憶 MCP server `gaottt` を活用してください。
+プロトコル仕様: /path/to/GaOTTT/SKILL.md
+EOF
+```
+
+**(b) グローバルに読ませる** — `~/.codex/AGENTS.md` に追記（既存内容を保ったまま、末尾に GaOTTT セクションを足す）:
+
+```bash
+cat >> ~/.codex/AGENTS.md <<'EOF'
+
+## GaOTTT (long-term memory)
+
+If the gaottt MCP server is connected, use it as long-term memory across sessions.
+Protocol spec: /path/to/GaOTTT/SKILL.md
+EOF
+```
+
+> 💡 `AGENTS.override.md` を使うとオリジナルの `AGENTS.md` を残したまま上書きできます。Codex CLI は global → project ルート → cwd の順に concatenate するので、project の AGENTS.md は global を補強する形で書けます。
+
+### 成功の目印 ✅
+
+Codex CLI のセッション内で MCP ツール一覧（`/tools` 等）を見たとき、`gaottt` の 26 個のツール（`remember`, `recall`, ...）が見えていれば成功。あるいは「gaottt の `reflect` を aspect=summary で呼んで」と頼んで結果が返ればOK。
+
+> 💡 **proxy mode について**: GaOTTT の MCP サーバーは default で proxy mode（軽量 stdio shim → HTTP backend）で動くので、Claude Code / OpenCode 等と **同じ backend プロセス（port 7878）を共有** します。N 個のエージェントで合計 ~3-4 GB の RAM が 1 backend で済む仕組み。詳細は [Operations — Server Setup](Operations-Server-Setup) 「起動モード」節。
+
+→ [ステップ 6: 動作確認](#-ステップ-6-ai-に話しかけて確認) に飛ぶ
 
 ---
 
