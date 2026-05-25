@@ -64,8 +64,11 @@
 - [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
 - [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
 - [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
+- [Ambient Recall Refinement (Phase A 由来)](Plans-Ambient-Recall-Refinement)
+- [Ambient Recall Lateral Association (〇〇といえば〜)](Plans-Ambient-Recall-Lateral-Association)
 - [Query as Mass Distribution](Plans-Query-Mass-Distribution)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
+- [Embedder Comparison (RURI vs RikkaBotan)](Plans-Embedder-Comparison)
 
 ### 🔬 Research
 - [Index](Research-Index)
