@@ -635,6 +635,46 @@ plan 原案は env=on で常に inject だったが、`composed == prompt` (連�
 **残作業 (Stage 2、別ターン)**:
 - Stage 2: direct lexical-vs-semantic 分離 (direct slot の precision 改善)。Stage 1/3/5 が「lateral 連想軸の整備」だったのに対し、Stage 2 は「direct slot の precision 軸」で独立。本番 dogfooding で「direct に lexical 偽陽性が混入する」体感が顕著になったら実装する判断 (= 現状未着手は意図的)
 
+### Frontend parity follow-up — 2026-05-25 (opencode plugin に Stage 1 + Refinement Stage 4 を伝達)
+
+> 観察期 day 1 の measurement (GLM via secondopinion-MCP) で「opencode plugin は Python フックに `{prompt}` だけ渡していて transcript-equivalent な経路がない」ことに気づき、Stage 1 novelty decay + Refinement Stage 4 multi-turn が opencode では発火しないことが判明。設計 (A) "両 frontend が自分の方法でデータを構築し、Python フック側で同じ downstream 変数に集約" で修正。
+
+**設計 — 単一の真実の源は Python フックの downstream 変数**
+
+Python フックは新たに payload で `history: list[str]` と `recently_surfaced: dict[str, int]` を accept。指定があれば直接使用し transcript scan を bypass、未指定なら従来通り `transcript_path` を scan (Claude Code path)。フック内に「frontend を判別する分岐」は存在せず、payload key の有無だけが経路を決める (CLAUDE.md "frontend parity" 原則と整合、source 分岐ゼロの Phase M 原則の hook 層への類推)。
+
+**実装した変更**:
+
+| ファイル | 変更 |
+|---|---|
+| `scripts/hooks/ambient_recall.py` | `main()` で `payload.get("history")` / `payload.get("recently_surfaced")` を accept、無効型や未指定なら transcript scan にフォールバック。docstring に stdin payload schema 明記 |
+| `scripts/hooks/opencode-ambient-recall.ts` | `GAOTTT_AMBIENT_HISTORY_TURNS` (既定 2) と `GAOTTT_AMBIENT_NOVELTY_TURNS` (既定 5) env を追加 (Python と同名)。pure 関数 `stripAmbientBlock()` / `idsFromManifest()` / `deriveHistoryAndRecency()` を新規 (Python の対応する関数を TS port)。`fetchPastUserTexts()` で `pluginInput.client.session.messages()` (OpenCode SDK) 経由で過去 user text を取得、`deriveHistoryAndRecency` で `history` と `recently` を組み立て、`ambientBlock()` の payload に乗せる |
+| `docs/wiki/Guides-Ambient-Recall.md` | env 表の `GAOTTT_AMBIENT_HISTORY_TURNS` / `GAOTTT_AMBIENT_NOVELTY_TURNS` 行を Python フック専用 → 両 frontend 対応に更新、opencode の SDK 経由データ取得の責務追加を上部説明に追記 |
+
+**MCP/REST parity**: ✅ 影響なし — server-side 不変、hook payload schema の additive 拡張のみ。
+
+**新規テスト** (4 件、Python unit only):
+
+| テスト | 内容 |
+|---|---|
+| `test_payload_history_bypasses_transcript_scan` | `history` 指定で transcript scan が呼ばれないことを assert (monkeypatch で sentinel を raise) |
+| `test_payload_recently_surfaced_bypasses_transcript_scan` | 同上 (`recently_surfaced` 経路) |
+| `test_payload_transcript_path_fallback_when_history_absent` | Claude Code path: 両 key 未指定で transcript scan に降りること、scan の引数が正しいこと |
+| `test_payload_invalid_recently_surfaced_falls_back` | 防御: malformed `recently_surfaced` (list 等) は silent に scan fallback、crash しない |
+
+opencode plugin (TS) の unit test は Bun 未 install のため skip。export した pure 関数 (`stripAmbientBlock` / `idsFromManifest` / `deriveHistoryAndRecency`) を Bun test 環境がある場所で追加するのが将来の選択肢。production verification は secondopinion-MCP 経由 (opencode subprocess) で実機テスト可。
+
+**テスト結果**:
+- `tests/unit/test_ambient_hook.py`: **27/27 ✅** (既存 23 + 新 4)
+- 全体 `tests/ --ignore=tests/perf`: 554 passed + 1 skipped + 1 pre-existing flaky (`test_faiss_save_loop_persists_new_documents`、isolation で pass、私の変更とは無関係)
+- `tests/perf/`: **58/58 ✅** (real RURI、hook 側のみ触ったので perf は影響ゼロ)
+- ruff: 私の変更分 clean (pre-existing F401 3 件のみ)
+
+**ロールバック**:
+- 両 frontend で `GAOTTT_AMBIENT_HISTORY_TURNS=0` + `GAOTTT_AMBIENT_NOVELTY_TURNS=0` で全 stage 機構 off (= legacy 等価)
+- Python フックの transcript_path 経路は変更ゼロ → 旧 Claude Code 動作完全互換
+- opencode plugin の SDK 経路は env=0 で no-op → 旧 opencode 動作完全互換
+
 ## 関連
 
 - [Plans — Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment) — v1: 6 スロット構造
