@@ -62,6 +62,8 @@
 - [Phase M — Mass Conservation](Plans-Phase-M-Mass-Conservation)
 - [Phase N candidate β — Mass Evaporation](Plans-Phase-N-Mass-Evaporation)
 - [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
+- [Phase P — Pressure Terms (Λ + Langevin)](Plans-Phase-P-Pressure-Terms)
+- [Observation Apparatus Refinement](Plans-Observation-Apparatus-Refinement)
 - [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
 - [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
 - [Ambient Recall Refinement (Phase A 由来)](Plans-Ambient-Recall-Refinement)

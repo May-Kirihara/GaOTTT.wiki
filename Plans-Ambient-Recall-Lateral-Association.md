@@ -675,6 +675,67 @@ opencode plugin (TS) の unit test は Bun 未 install のため skip。export �
 - Python フックの transcript_path 経路は変更ゼロ → 旧 Claude Code 動作完全互換
 - opencode plugin の SDK 経路は env=0 で no-op → 旧 opencode 動作完全互換
 
+## Stage 7 — Anti-Hub & Dormant Distribution Cut (2026-05-26 dogfooding follow-up)
+
+> Stage 1a/1b/3/5/4 完了後の **production dogfooding 観察期** (Claude Opus 4.7 + GLM-5.1) で literal に再現された 2 つの構造的問題に対する follow-up。会話文脈上は「Stage 6.1 / 6.2」と命名されたが、既存の Stage 6 (measurement Tier) と区別するため doc 上は **Stage 7.1 / 7.2** として扱う。実装ファイル内コメント / config docstring は **Stage 6.1 / 6.2** 表記のまま (会話文脈整合のため、混乱を避ける必要があれば後で renamed)。
+
+### 観察された 2 問題
+
+1. **Direct-hit hub** — 「Lateral Association」を固有名で叩いても、cycle-2 self-knowledge memo cluster (185 件、同一 batch で `cohort_id` 共有) が top-K を占有する。Phase L acceptance で literal に観測: avg unique cohorts = 2.67 / avg max dominance = 2.33 (4 cohorts / 12 docs の小型テスト corpus)。新規 Lateral Association memo を recall で surface しにくい構造。
+
+2. **Dormant 0 件** — 26k+ active corpus で `explore(mode='dormant')` が常に 0 件。`mass ≤ 2.0` 絶対しきい値が現分布に対し低すぎる (`project_phase_o_stage_5_production_observation`)。
+
+### Stage 7.1 — Direct-Hit Anti-Hub (cluster_key MMR)
+
+**機構**: `services/memory.py::_apply_cluster_anti_hub` で greedy MMR-style 並び替え。top-K 構成時に同一 cluster_key の連続採用に penalty `λ × shared_cluster_count` を課す。cluster_key = `cohort_id` OR `original_id` (`_cluster_key_for(cache)` ヘルパー、両キーとも Phase M 構造識別子)。両キーとも None (pre-Phase-M 旧 memo のみ) は penalty 対象外 (内在的に分散しているため)。
+
+**設計変更履歴 (2026-05-26 dogfooding)**:
+- 当初 Stage 7.1 は cohort_id 一本で設計 — 「Phase M 単一規則整合、tag prefix は脆い」を理由に。
+- 本番 acceptance で **cohort_id 保有率 = 0% (26k corpus)** が判明 — `remember()` は 1 件ずつ呼ばれるため batch=1、supernova 発火閾値 (2 件) に届かない。file ingest 経由の chunks も過去ロード時の supernova 設定により 0%。
+- 同じ corpus で `original_id` 多メンバークラスター = **57.8% of active** (最大: 638-chunk 米国会社四季報)。
+- → cluster_key を `cohort_id OR original_id` に拡張。両方とも Phase M 構造識別子なので「単一規則」は維持される (anti-hub は ranking layer、physics rule ではない)。fallback は *which* 構造 id を使うかの routing であって *whether* に分岐があるわけではない。
+
+**適用**:
+- `ambient_recall.direct` slot — `items[:direct_k]` の slice 前に MMR。`recently_surfaced` で novelty decay が動いた場合は decayed score を `score_map` として MMR に渡し、ranking signal の二重作用を回避。
+- `recall` top-K — `direct_hit_anti_hub_lambda > 0` のとき engine から `top_k * 3` を fetch し、MMR で top_k に絞る。source_filter 経路は既存の `top_k * 10` widening を維持しつつ、anti-hub on で slice を遅延。
+
+**knob**: `direct_hit_anti_hub_lambda: float = 0.0` (既定 = 挙動不変、`0.4` が baseline-derived 推奨)。Phase M 「source 分岐ゼロの単一規則」整合 — cluster identifier は `cohort_id` のみで、source / tag 分岐は入れない。
+
+**Acceptance**:
+- `tests/perf/test_tier3_cluster_monoculture.py` (cohort_id 経路)
+  - λ=0   : avg_unique=2.67, avg_max_dom=2.33, hub top-5 占有 = 2-3 件
+  - λ=0.4 : avg_unique=**4.00**, avg_max_dom=**2.00**, hub top-5 占有 = **1 件**, target_hit_rate 3/3 維持
+- `tests/perf/test_tier3_cluster_monoculture.py::test_anti_hub_works_via_original_id_when_no_cohort` (新規、original_id 経路)
+  - cohort_id 全 None で 6-chunk 本 + 3 singleton corpus → λ=0.4 で book chunks in top-5 = 2 件
+- **本番 acceptance (2026-05-26)**: `米国会社四季報` query (638-chunk 本) で book chunks in top-5 = **1 件** に。anti-hub 無しなら 5/5 全部本 chunk になっていた case。
+
+**limitation (本番 dogfooding で明確化、2026-05-26)**: 一握りの singleton agent/intention/commitment memo が **個別に高 mass** で top-K を query 横断で占有する現象 (production 観察) には Stage 7.1 は効かない。これらは cluster の問題ではなく individual-node mass dominance の問題で、解決機構は別 (Phase N Mass Evaporation、または session-scope repeat penalty)。Stage 7.1 が解くのは「同じ cluster が複数席を占める」case のみ。
+
+### Stage 7.2 — Dormant Percentile Cut
+
+**機構**: `_dormant_surface` で `dormant_mass_threshold` 絶対値 (`2.0`) の代わりに、active corpus の mass 分布 P パーセンタイル値を mass cut として使う。設定しなければ legacy 絶対挙動。
+
+**knob**: `dormant_mass_percentile: float | None = None` (既定 = legacy)。本番チューニングは新 `scripts/diag_dormant.py --data-dir <prod>` で「5-15 件 surface する最小パーセンタイル」を採用 (典型 10-30 の範囲)。
+
+**Acceptance**: `tests/perf/test_tier5_phase_o_dormant.py::test_dormant_percentile_threshold_replaces_absolute`
+- corpus mass を底上げした後でも、percentile cut は分布の下部を関係的に拾う (legacy 絶対は 0 件)。
+
+### Stage 7 設計判断
+
+| 判断 | 採用 | 理由 |
+|---|---|---|
+| Anti-Hub の cluster identifier | `cohort_id` → `cohort_id OR original_id` (dogfooding 後拡張) | 当初 cohort_id 一本で設計、Phase M 単一規則整合 + tag prefix の脆さ回避。本番 acceptance で cohort_id 保有率 0% / original_id 多メンバークラスター 57.8% が判明 → 両キーで構成。両方とも Phase M 構造識別子なので「単一規則」維持 (anti-hub は ranking layer、physics rule ではない、fallback は routing であって branching ではない)。 |
+| 新ツール追加 | なし | 既存 `recall` / `ambient_recall` / `explore(mode='dormant')` の挙動変調のみ。MCP/REST parity 影響ゼロ。 |
+| Default | 両方 OFF | Stage 1a/1b/3/5/4 の挙動互換性を default で保証、本番 opt-in は measurement-first で別ターン。 |
+| 計測スキャフォールド | 実装より先 | 「計測 → 実装 → 計測 → tuning」ループを literal に履行。`test_tier3_cluster_monoculture.py` で λ=0 baseline 確定後に λ=0.4 を載せた。 |
+
+### 関連 (Stage 7)
+
+- [`scripts/diag_dormant.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/scripts/diag_dormant.py) — Stage 7.2 用 percentile 分布診断 (本番 DB read-only)
+- [`tests/perf/test_tier3_cluster_monoculture.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/tests/perf/test_tier3_cluster_monoculture.py) — Stage 7.1 baseline + acceptance
+- [`tests/perf/test_tier5_phase_o_dormant.py`](https://github.com/May-Kirihara/GaOTTT/blob/main/tests/perf/test_tier5_phase_o_dormant.py) — Stage 7.2 percentile test 追加
+- [[project-lateral-association-observation]] — Stage 7 を導いた dogfooding 観察期 memory
+
 ## 関連
 
 - [Plans — Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment) — v1: 6 スロット構造
