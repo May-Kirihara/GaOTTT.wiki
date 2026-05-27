@@ -22,26 +22,26 @@ GaOTTT は **MCP (Model Context Protocol)** を話すので、MCP 対応クラ�
 
 ---
 
-## 共通の準備: パスを 2 つ控える
+## 共通の準備: 自分のユーザー名だけ控える
 
-どのクライアントでも以下の 2 つを使います。ターミナルで実行して、結果をメモしておいてください。
+Tutorial-02 の手順どおり進めていれば、GaOTTT は **`~/GaOTTT`**（=ホームディレクトリ直下）に入っています。なので **Python のフルパスは決まっています**:
+
+| OS | Python のフルパス |
+|---|---|
+| **macOS** | `/Users/あなたのユーザー名/GaOTTT/.venv/bin/python` |
+| **Linux** | `/home/あなたのユーザー名/GaOTTT/.venv/bin/python` |
+| **Windows** | `C:\Users\あなたのユーザー名\GaOTTT\.venv\Scripts\python.exe` |
+
+`あなたのユーザー名` の部分だけ、ターミナルで `whoami` の出力に置き換えてください:
 
 ```bash
 whoami
 ```
 
-例: `taro` と出たら、以下では `あなたのユーザー名` を `taro` に置き換えます。
+例: `taro` と出たら、上の表の `あなたのユーザー名` を `taro` に置き換えます。
 
-```bash
-# macOS / Linux
-echo "$HOME/GaOTTT/.venv/bin/python"
-
-# Windows (PowerShell)
-echo "$HOME\GaOTTT\.venv\Scripts\python.exe"
-```
-
-この出力が GaOTTT を起動する **Python のフルパス** です。以下の設定例の `python のフルパス` をこれに置き換えてください。
-
+> 💡 シェルから直接実行できる場合（Claude Code / OpenClaw / Codex CLI など）は `$HOME/GaOTTT/...` と書けばユーザー名を埋めなくても通ります（シェルがホームディレクトリに自動展開してくれます）。**JSON / TOML 設定ファイルでは展開してくれない** のでフルパスが必要。
+>
 > 💡 **Windows で JSON に書くときの注意**: `\` は JSON では `\\`（バックスラッシュ 2 つ）に書きます。例: `C:\\Users\\taro\\GaOTTT\\.venv\\Scripts\\python.exe`
 
 ---
@@ -71,13 +71,28 @@ open ~/Library/Application\ Support/Claude/
 
 ### 3. 設定を書く
 
-ファイルが空、または `{}` だけなら、以下をそのまま貼り付けます（`python のフルパス` は先ほど控えたものに置き換え）:
+ファイルが空、または `{}` だけなら、以下を貼り付けて **`あなたのユーザー名` の部分だけ `whoami` の出力に置き換え** ます。
+
+**macOS**:
 
 ```json
 {
   "mcpServers": {
     "gaottt": {
-      "command": "python のフルパス",
+      "command": "/Users/あなたのユーザー名/GaOTTT/.venv/bin/python",
+      "args": ["-m", "gaottt.server.mcp_server"]
+    }
+  }
+}
+```
+
+**Windows**（バックスラッシュは JSON では `\\` と 2 つ重ねる）:
+
+```json
+{
+  "mcpServers": {
+    "gaottt": {
+      "command": "C:\\Users\\あなたのユーザー名\\GaOTTT\\.venv\\Scripts\\python.exe",
       "args": ["-m", "gaottt.server.mcp_server"]
     }
   }
@@ -146,13 +161,30 @@ OpenCode (https://opencode.ai) は `opencode.json` （または `opencode.jsonc`
 
 ### 2. `mcp` セクションを書く
 
+**macOS / Linux**（`/Users/...` か `/home/...` を自分の OS に合わせる）:
+
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "gaottt": {
       "type": "local",
-      "command": ["python のフルパス", "-m", "gaottt.server.mcp_server"],
+      "command": ["/Users/あなたのユーザー名/GaOTTT/.venv/bin/python", "-m", "gaottt.server.mcp_server"],
+      "enabled": true
+    }
+  }
+}
+```
+
+**Windows**（`\\` で 2 つ重ねるのを忘れずに）:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "gaottt": {
+      "type": "local",
+      "command": ["C:\\Users\\あなたのユーザー名\\GaOTTT\\.venv\\Scripts\\python.exe", "-m", "gaottt.server.mcp_server"],
       "enabled": true
     }
   }
@@ -248,17 +280,23 @@ codex mcp add gaottt -- "$HOME\GaOTTT\.venv\Scripts\python.exe" -m gaottt.server
 
 ### 方法 2: `~/.codex/config.toml` を直接編集
 
-`~/.codex/config.toml` を開いて以下を追記（`python のフルパス` は先ほど控えたものに置き換え）:
+`~/.codex/config.toml` を開いて、自分の OS に合わせて追記（`あなたのユーザー名` を `whoami` の出力に置き換え）:
+
+**macOS**:
 
 ```toml
 [mcp_servers.gaottt]
-command = "python のフルパス"
+command = "/Users/あなたのユーザー名/GaOTTT/.venv/bin/python"
 args = ["-m", "gaottt.server.mcp_server"]
 # データを別の場所に置きたい場合だけ:
 # env = { GAOTTT_DATA_DIR = "/your/path" }
 # 初回起動で RURI モデルロードに ~30s 掛かるので default の 10s では足りない場合:
 # startup_timeout_sec = 60
 ```
+
+**Linux**: 上の `/Users/` を `/home/` に置き換えるだけ。
+
+**Windows**: TOML では Windows パスの `\` をエスケープせず `'...'`（シングルクォート）で囲んで `'C:\Users\あなたのユーザー名\GaOTTT\.venv\Scripts\python.exe'` と書けます。
 
 保存したら Codex CLI を再起動。
 
@@ -275,7 +313,7 @@ cat > AGENTS.md <<'EOF'
 # Agent Instructions
 
 このリポジトリで作業する際は、長期記憶 MCP server `gaottt` を活用してください。
-プロトコル仕様: /path/to/GaOTTT/SKILL.md
+プロトコル仕様: ~/GaOTTT/SKILL.md
 EOF
 ```
 
@@ -287,7 +325,7 @@ cat >> ~/.codex/AGENTS.md <<'EOF'
 ## GaOTTT (long-term memory)
 
 If the gaottt MCP server is connected, use it as long-term memory across sessions.
-Protocol spec: /path/to/GaOTTT/SKILL.md
+Protocol spec: ~/GaOTTT/SKILL.md
 EOF
 ```
 
@@ -343,10 +381,12 @@ Memory Summary:
 
 → [次へ: 最初の会話](Tutorial-04-First-Conversation)
 
+> 💡 **オプション**: ここまでで Claude が **明示的に頼めば** `remember` / `recall` できる状態になりました。さらに「黙ってても自動で記憶を引く / 保存候補を浮かべる」フックも入れられます（Claude Code / opencode のみ対応）。基本の確認が済んでから、[Tutorial-05 発展編](Tutorial-05-Everyday-Use#-発展-自動で記憶を引かせる--保存候補を浮かべる-オプション) を見てください。
+
 ---
 
 ### 💡 何が起きたか（興味があれば）
 
 - MCP クライアントは起動時（または登録時）に `gaottt` サーバーを **子プロセスとして起動** し、stdio で JSON-RPC を話します
-- クライアント側から見ると、GaOTTT が提供する **26 種類のツール**（remember, recall, explore...）が自分の関数セットに増えた状態になります
+- クライアント側から見ると、GaOTTT が提供する **27 種類のツール**（remember, recall, explore...）が自分の関数セットに増えた状態になります
 - どのクライアントでも動作は同じ — 同じ DB (`~/.local/share/gaottt/gaottt.db`) を共有するので、Claude Desktop で保存した記憶を OpenCode から呼び出す、といった **クライアント横断の記憶** ができます（※同時起動時の注意は [Architecture-Concurrency](Architecture-Concurrency)）

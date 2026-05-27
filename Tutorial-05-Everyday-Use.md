@@ -149,6 +149,139 @@ compact で auto_merge=True、merge_threshold=0.95 で似すぎた記憶も統�
 
 ---
 
+## 🎁 発展: 自動で記憶を引かせる / 保存候補を浮かべる (オプション)
+
+ここまでは「明示的に頼んだら recall / remember してくれる」運用でした。
+**フック** を 1 回入れると、Claude が黙ってても 2 つのことが自動になります:
+
+| フック | 何が起きるか |
+|---|---|
+| **ambient_recall** (読み側) | あなたのプロンプトに合った記憶が毎ターン自動で文脈に添えられる |
+| **save_candidates** (書き側) | 直前ターンから「これ覚えとく？」候補が自動で次の prompt に出る |
+
+要らなければ後で 1 行削除で戻せます。詳しい設計は [Guides — Ambient Recall](Guides-Ambient-Recall) と [Plans — Save Candidates Hook](Plans-Save-Candidates-Hook) に。
+
+> 📌 **前提**: Tutorial-02 で `~/GaOTTT`（ホーム直下）に clone 済み。シェルコマンドは `$HOME/GaOTTT` で展開されるのでそのまま使えます。JSON 設定だけは `あなたのユーザー名` を `whoami` の出力に置き換えてください。
+
+---
+
+### A. Claude Code を使っている方
+
+`~/.claude/settings.json` を開きます（無ければ新規作成）。**全プロジェクトで効かせるならここ**、特定のプロジェクトだけなら `<project>/.claude/settings.json` を使ってください。
+
+`hooks` セクションに以下を追加（既にある場合はマージ）。**`あなたのユーザー名` を `whoami` の出力に置き換え**:
+
+**macOS** (`/Users/...`):
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/あなたのユーザー名/GaOTTT/.venv/bin/python\" \"/Users/あなたのユーザー名/GaOTTT/scripts/hooks/ambient_recall.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"/Users/あなたのユーザー名/GaOTTT/.venv/bin/python\" \"/Users/あなたのユーザー名/GaOTTT/scripts/hooks/save_candidates_inject.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/あなたのユーザー名/GaOTTT/.venv/bin/python\" \"/Users/あなたのユーザー名/GaOTTT/scripts/hooks/save_candidates.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**Linux**: 上の `/Users/` を `/home/` に置き換えるだけ。
+
+**Windows**: 各 `command` 内のパスを `C:\\Users\\あなたのユーザー名\\GaOTTT\\.venv\\Scripts\\python.exe` / `C:\\Users\\あなたのユーザー名\\GaOTTT\\scripts\\hooks\\ambient_recall.py` に置き換え（バックスラッシュは `\\` と 2 つ重ね）。
+
+⚠️ **パスは必ず絶対パスで** 書いてください（`$CLAUDE_PROJECT_DIR` を使うと、GaOTTT 以外のレポで Claude Code を起動した瞬間に hook が「ファイルが見つからない」で失敗します）。
+
+Claude Code を再起動すると、次のプロンプトから:
+
+- プロンプトの上に `<gaottt-ambient-recall>` ブロックが（関連記憶がある時だけ）添えられる
+- ターンが終わると `<gaottt-save-candidates>` ブロックが次プロンプトに添えられる
+
+---
+
+### B. opencode を使っている方
+
+opencode は plugin ディレクトリに `.ts` を置くだけで自動ロードされます。**シェルが `$HOME` を展開してくれるので、以下はそのままコピペで OK**:
+
+```bash
+# 1. plugin install (グローバル — 全 opencode セッションで有効)
+mkdir -p ~/.config/opencode/plugin
+ln -s "$HOME/GaOTTT/scripts/hooks/opencode-ambient-recall.ts" \
+      ~/.config/opencode/plugin/gaottt-ambient-recall.ts
+ln -s "$HOME/GaOTTT/scripts/hooks/opencode-save-candidates.ts" \
+      ~/.config/opencode/plugin/gaottt-save-candidates.ts
+
+# 2. GAOTTT_REPO を shell rc に追加 (必須 — これが無いと plugin は silent fail)
+echo 'export GAOTTT_REPO=$HOME/GaOTTT' >> ~/.bashrc
+source ~/.bashrc
+```
+
+> 💡 `zsh` を使っている方は `~/.bashrc` の代わりに `~/.zshrc` に書いてください。
+
+⚠️ **`GAOTTT_REPO` を export しないと plugin は何も言わずに止まります**（fail-safe 設計のため）。Tutorial-06 のトラブルシュートも参考に。
+
+opencode を再起動すれば有効。`chat.message` の 1 plugin で ambient_recall と save_candidates の両方が動きます（Claude Code の 2 hook bridge を 1 plugin に潰した設計）。
+
+---
+
+### C. Claude Desktop を使っている方
+
+Claude Desktop には UserPromptSubmit / Stop に相当する hook API が（2026-05 時点で）公開されていません。Claude Desktop 単体では **手動で `recall` / `auto_remember` を頼む運用** のままになります（このページの上半分の使い方）。
+
+自動化したい場合は、コーディング作業を Claude Code か opencode で行う運用にして、Claude Desktop は会話用に残す、という分離が現実的です。
+
+---
+
+### フックが効いてるか確認する
+
+Claude Code / opencode のどちらでも、新しいセッションで何かしら質問してみてください。応答の **最初に近いどこか** で:
+
+```
+<gaottt-ambient-recall>
+GaOTTT 長期記憶から自動取得した関連知識です...
+▼ 直接ヒット
+ 1. [...] ...
+</gaottt-ambient-recall>
+```
+
+のようなブロックが見えれば成功です（関連記憶が無いとブロック自体出ません — それが正常です。一切何も出ない状態が続くようなら、本気で何度か `remember` してから試してみてください）。
+
+ターン終了後の次プロンプトで `<gaottt-save-candidates>` が出れば save_candidates 側も生きています。
+
+### 環境変数の早見表（よく触るもの）
+
+| 環境変数 | 既定 | 効果 |
+|---|---|---|
+| `GAOTTT_AMBIENT_RECALL` | `1` | `0` で ambient フック全体を一時無効化 |
+| `GAOTTT_SAVE_CANDIDATES_ENABLED` | `1` | `0` で save_candidates フック全体を一時無効化 |
+| `GAOTTT_AMBIENT_DIRECT_K` | `2` | 直接ヒット枠の件数 |
+| `GAOTTT_REPO` | (未設定) | opencode plugin で必須、`$HOME/GaOTTT` を指す |
+
+詳細・全パラメータ表は [Guides — Ambient Recall](Guides-Ambient-Recall) を見てください。
+
+---
+
 ## おすすめの「Claude への伝え方」
 
 毎セッション最初に Claude にこう伝えると、自発的に GaOTTT を使ってくれます:
