@@ -19,6 +19,7 @@
 - [As Long-Term Memory](Guides-Use-As-Memory)
 - [As Task Manager](Guides-Use-As-Task-Manager)
 - [As Persona Base](Guides-Use-As-Persona-Base)
+- [As Narrative Engine](Guides-Use-As-Narrative-Engine)
 - [Multi-Agent Setup](Guides-Multi-Agent)
 - [Per-Project DBs](Guides-Per-Project-DBs)
 - [Ambient Recall](Guides-Ambient-Recall)

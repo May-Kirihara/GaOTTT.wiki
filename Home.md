@@ -25,6 +25,7 @@
 | 長期記憶として | [Guides — Use as Memory](Guides-Use-As-Memory) |
 | TODO・タスク管理として | [Guides — Use as Task Manager](Guides-Use-As-Task-Manager) |
 | 人格保存基盤として | [Guides — Use as Persona Base](Guides-Use-As-Persona-Base) |
+| 物語駆動で記憶を navigate したい (好奇心 mode) | [Guides — Use as Narrative Engine](Guides-Use-As-Narrative-Engine) |
 | 複数エージェントの共有メモリとして | [Guides — Multi-Agent](Guides-Multi-Agent) |
 | プロジェクトごとに DB を分けたい (知識ドメイン分離) | [Guides — Per-Project DBs](Guides-Per-Project-DBs) |
 | 明示的に呼ばなくても記憶を自動で効かせたい | [Guides — Ambient Recall](Guides-Ambient-Recall) |
