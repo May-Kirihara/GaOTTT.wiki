@@ -26,7 +26,7 @@
 - [Visualization](Guides-Visualization)
 
 ### 🛠 MCP Reference
-- [Tool Index (26)](MCP-Reference-Index)
+- [Tool Index (27)](MCP-Reference-Index)
 - [Memory Tools](MCP-Reference-Memory)
 - [Tasks & Persona](MCP-Reference-Tasks-and-Persona)
 - [Maintenance Tools](MCP-Reference-Maintenance)
@@ -70,6 +70,7 @@
 - [Ambient Recall Refinement (Phase A 由来)](Plans-Ambient-Recall-Refinement)
 - [Ambient Recall Lateral Association (〇〇といえば〜)](Plans-Ambient-Recall-Lateral-Association)
 - [Save Candidates Hook (ambient-recall の write-side 対称)](Plans-Save-Candidates-Hook)
+- [Lens Hygiene (ambient block の漏れ防止)](Plans-Lens-Hygiene)
 - [Query as Mass Distribution](Plans-Query-Mass-Distribution)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 - [Embedder Comparison (RURI vs RikkaBotan)](Plans-Embedder-Comparison)
