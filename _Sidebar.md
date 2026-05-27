@@ -42,6 +42,7 @@
 
 ### ⚙ Operations
 - [Server Setup](Operations-Server-Setup)
+- [Resource Requirements (VRAM/RAM/Disk)](Operations-Resource-Requirements)
 - [Tuning](Operations-Tuning)
 - [Ingestion (files & chat history)](Operations-Ingestion)
 - [Migration (upgrade)](Operations-Migration)

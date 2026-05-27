@@ -45,6 +45,7 @@ REST API は [REST API Reference](REST-API-Reference)。
 | やりたいこと | 行き先 |
 |---|---|
 | サーバー起動・MCP 登録 | [Operations — Server Setup](Operations-Server-Setup) |
+| VRAM/RAM/ディスクの必要量を見積もる | [Operations — Resource Requirements](Operations-Resource-Requirements) |
 | ハイパーパラメータ調整 | [Operations — Tuning](Operations-Tuning) |
 | ファイル・チャット履歴の取り込み | [Operations — Ingestion](Operations-Ingestion) |
 | アップグレード時の data migration | [Operations — Migration](Operations-Migration) |
