@@ -68,6 +68,7 @@
 - [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
 - [Ambient Recall Refinement (Phase A 由来)](Plans-Ambient-Recall-Refinement)
 - [Ambient Recall Lateral Association (〇〇といえば〜)](Plans-Ambient-Recall-Lateral-Association)
+- [Save Candidates Hook (ambient-recall の write-side 対称)](Plans-Save-Candidates-Hook)
 - [Query as Mass Distribution](Plans-Query-Mass-Distribution)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 - [Embedder Comparison (RURI vs RikkaBotan)](Plans-Embedder-Comparison)

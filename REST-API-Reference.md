@@ -21,6 +21,7 @@ ReDoc: http://localhost:8000/redoc
 | POST | `/restore` | `restore` |
 | POST | `/revalidate` | `revalidate` |
 | POST | `/auto_remember` | `auto_remember` |
+| POST | `/save_candidates` | `save_candidates` |
 
 ### Relations
 
@@ -329,6 +330,16 @@ certainty timestamp を更新し、オプションで certainty/emotion を更�
 ```
 
 **レスポンス 200**: `{candidates: [{content, score, suggested_source, suggested_tags, reasons}], count}`
+
+### POST /save_candidates
+
+Stop / turn-end hook 用 — `auto_remember` を block formatter でラップ ([Plans](Plans-Save-Candidates-Hook))。
+
+```json
+{"transcript": "...", "max_candidates": 3, "include_reasons": true, "include_persona": true}
+```
+
+**レスポンス 200**: `{candidates: [...], persona: {id, kind, content} | null, count}` — `count == 0` のとき formatter は sentinel `(保存候補なし)` を返し、hook は無音化する。
 
 ---
 

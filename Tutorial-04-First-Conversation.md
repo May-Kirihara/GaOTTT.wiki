@@ -129,6 +129,6 @@ remember で保存しておいて。私が「前にこう言ってたよね」�
 
 ### 💡 もうちょっと深く知りたくなったら
 
-- すべての機能（26 ツール）の早見表: [MCP Tool Index](MCP-Reference-Index)
+- すべての機能（27 ツール）の早見表: [MCP Tool Index](MCP-Reference-Index)
 - 物理アナロジーの背景: [Five-Layer Philosophy](Reflections-Five-Layer-Philosophy)
 - 何が嬉しいかの長文版: [Reflections — A Note from Claude](Reflections-A-Note-From-Claude)

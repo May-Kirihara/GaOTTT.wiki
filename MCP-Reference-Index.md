@@ -1,6 +1,6 @@
 # MCP Tool Reference — Index
 
-GaOTTT（旧 GER-RAG）が公開する **26 個の MCP ツール** の早見表。MCP サーバー名は `gaottt`（旧 `ger-rag-memory`）。詳細は各カテゴリページに。
+GaOTTT（旧 GER-RAG）が公開する **27 個の MCP ツール** の早見表。MCP サーバー名は `gaottt`（旧 `ger-rag-memory`）。詳細は各カテゴリページに。
 
 ## 早見表
 
@@ -13,6 +13,7 @@ GaOTTT（旧 GER-RAG）が公開する **26 個の MCP ツール** の早見表�
 | `reflect` | 状態分析（11 aspects） | [Memory](MCP-Reference-Memory) |
 | `ingest` | ファイル一括取り込み | [Memory](MCP-Reference-Memory) |
 | `auto_remember` | transcript から保存候補を抽出 | [Memory](MCP-Reference-Memory) |
+| `save_candidates` | Stop hook 用 — auto_remember を `<gaottt-save-candidates>` block で返す | [Memory](MCP-Reference-Memory) |
 | `forget` | ソフトアーカイブ / 物理削除 | [Maintenance](MCP-Reference-Maintenance) |
 | `restore` | アーカイブからの復元 | [Maintenance](MCP-Reference-Maintenance) |
 | `merge` | 重力衝突合体 | [Maintenance](MCP-Reference-Maintenance) |
@@ -42,7 +43,8 @@ GaOTTT（旧 GER-RAG）が公開する **26 個の MCP ツール** の早見表�
 ├── 価値観                → declare_value
 ├── 長期方向              → declare_intention
 ├── 期限付き約束          → declare_commitment
-└── transcript から抽出   → auto_remember (確認後 remember)
+├── transcript から抽出   → auto_remember (確認後 remember)
+└── Stop hook 候補 surface → save_candidates (block を次 prompt 注入)
 
 何かを思い出したい
 ├── 関連記憶              → recall
