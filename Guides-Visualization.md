@@ -27,6 +27,9 @@ GaOTTT の記憶宇宙を、**恒星と銀河のように** Plotly で可視化�
 
 # 全件 (filament 非描画 default で ~70 MB、Chrome で開ける)
 .venv/bin/python scripts/visualize_3d.py --open
+
+# Phase Q — 各 lively ノードが自 anchor を中心に描く閉軌道 (公転) を重ねる
+.venv/bin/python scripts/visualize_3d.py --sample 3000 --orbital-trails --open
 ```
 
 ## Geometry — sphere-wrap がデフォルト
@@ -40,6 +43,8 @@ GaOTTT の記憶宇宙を、**恒星と銀河のように** Plotly で可視化�
 | Filament (共起 edge) | 大円弧 (slerp、各 10 点) | 球内部を貫通する弦 |
 | Velocity 矢印 | 接空間 projection → 大円で `\|v_t\|` rad 歩く tangent geodesic (各 8 点) | `p → p+v` の直線 |
 | Mass-BH ring | XY/XZ 平面の円 (sphere に対しては斜め通過) | 同 |
+
+| 軌道トレイル (Phase Q) | 自 anchor 中心の閉楕円を sphere に貼った琥珀ループ (`--orbital-trails`、PCA 専用) | 同左 (sphere に貼らず素の楕円) |
 
 `--straight-lines` は sphere モードを保ったまま filament/velocity だけ chord に戻す中間 mode。File size と initial load 速度を取りたい時用 (~2 倍速)。`--flat` は完全な legacy で sphere + wireframe + curves 全部 off。
 
@@ -70,6 +75,22 @@ Curve mode は filament あたり 10 倍の点数を持つので 2-2.5× のオ�
 | 金色リング | 重力半径 | mass 由来の重力圏 |
 | 紫◆ | Mass-BH (mass > θ-2σ) | 質量しきい値超えの吸引天体 (Phase M Stage 1) — `bh_factor(m, θ, σ) = tanh((m-θ)/σ)` で連続的に強度上昇。Phase M 直後の clean DB では mass ≤ 2.0 で count=0 になり次第に発生する |
 | フィラメント | 共起エッジ | 宇宙の大規模構造 (sphere mode では大円弧で球面に貼り付く) — default では **非描画**、`--filaments` で opt-in |
+| 琥珀色の閉ループ | 軌道トレイル (Phase Q) | 各 lively ノード (`\|v\|>0.001`) が **自分の anchor を中心に描く閉軌道 (公転)** — default では **非描画**、`--orbital-trails` で opt-in |
+
+## 軌道トレイル (Phase Q) — `--orbital-trails`
+
+各 lively ノードが **自分の原始 embedding (anchor) を中心に描く閉じた楕円** を琥珀色の faint なループで重ねる。Hooke アンカー `F = -k·d` は **等方調和振動子** (Bertrand の定理で閉軌道を生む 2 つの中心力の 1 つ) なので、その解析解
+
+```
+d(θ) = cos(θ)·d₀ + sin(θ)·(v₀/ω),   ω = √(orbital_anchor_strength)
+```
+
+を 1 周分サンプルして `anchor + d(θ)` を描く。接線速度 (`orbital_tangential_alpha > 0`) があれば `d₀` と `v₀` が非共線になり本物の楕円、角運動量ゼロなら anchor を貫く直線に縮退する (Bertrand の line-through-origin)。近傍重力がこの楕円を歳差させてロゼットになるので、描いているのは **osculating (接触) 軌道** = その瞬間のスナップショット。
+
+- **公転中心は常に自分の anchor** — 衛星化 (他者を中心に回る = anchor migration) は描かない。Phase M 単一規則の「線の内側」を視覚的にも literal に守る。
+- **PCA 専用** — 線形射影が必要 (anchor/disp/vel を同一 transform に通す)。`--method umap` 指定時や `orbital_anchor_strength ≤ 0` のときは空 (描画なし)。
+- anchor は絶対位置なので PCA の `mean_` を引く、disp/vel は差分ベクトルなので mean が相殺される。
+- 詳細思想: [Plans — Phase Q](Plans-Phase-Q-Orbital-Mechanics) / [Operations — Tuning §公転・閉軌道](Operations-Tuning)。
 
 ## 恒星分類の例
 

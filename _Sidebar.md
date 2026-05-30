@@ -65,6 +65,8 @@
 - [Phase N candidate β — Mass Evaporation](Plans-Phase-N-Mass-Evaporation)
 - [Phase O — TTT Observability](Plans-Phase-O-TTT-Observability)
 - [Phase P — Pressure Terms (Λ + Langevin)](Plans-Phase-P-Pressure-Terms)
+- [Phase Q — Orbital Mechanics (Rosette Orbits)](Plans-Phase-Q-Orbital-Mechanics)
+- [Phase Q2 — Gravitational Scale Matching](Plans-Phase-Q2-Gravitational-Scale)
 - [Observation Apparatus Refinement](Plans-Observation-Apparatus-Refinement)
 - [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
 - [Ambient Recall Enrichment](Plans-Ambient-Recall-Enrichment)
