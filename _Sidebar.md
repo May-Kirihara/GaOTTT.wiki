@@ -74,6 +74,7 @@
 - [Ambient Recall Lateral Association (〇〇といえば〜)](Plans-Ambient-Recall-Lateral-Association)
 - [Save Candidates Hook (ambient-recall の write-side 対称)](Plans-Save-Candidates-Hook)
 - [Lens Hygiene (ambient block の漏れ防止)](Plans-Lens-Hygiene)
+- [Instruction Surface Hygiene (指示表層と hook harness)](Plans-Instruction-Surface-Hygiene)
 - [Query as Mass Distribution](Plans-Query-Mass-Distribution)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 - [Embedder Comparison (RURI vs RikkaBotan)](Plans-Embedder-Comparison)
