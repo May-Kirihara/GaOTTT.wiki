@@ -1,6 +1,6 @@
 # MCP Tool Reference — Index
 
-GaOTTT（旧 GER-RAG）が公開する **27 個の MCP ツール** の早見表。MCP サーバー名は `gaottt`（旧 `ger-rag-memory`）。詳細は各カテゴリページに。
+GaOTTT（旧 GER-RAG）が公開する **28 個の MCP ツール** の早見表。MCP サーバー名は `gaottt`（旧 `ger-rag-memory`）。詳細は各カテゴリページに。
 
 ## 早見表
 
@@ -8,6 +8,7 @@ GaOTTT（旧 GER-RAG）が公開する **27 個の MCP ツール** の早見表�
 |---|---|---|
 | `remember` | 知識を保存 | [Memory](MCP-Reference-Memory) |
 | `recall` | 重力波伝播による検索 | [Memory](MCP-Reference-Memory) |
+| `get_node` | ID 指定で 1 件取得 (read-only、seed pool 迂回) | [Memory](MCP-Reference-Memory) |
 | `ambient_recall` | 構造化 passive recall（フックが毎ターン注入） | [Memory](MCP-Reference-Memory) |
 | `explore` | 高温の創発的探索 | [Memory](MCP-Reference-Memory) |
 | `reflect` | 状態分析（11 aspects） | [Memory](MCP-Reference-Memory) |
@@ -48,6 +49,7 @@ GaOTTT（旧 GER-RAG）が公開する **27 個の MCP ツール** の早見表�
 
 何かを思い出したい
 ├── 関連記憶              → recall
+├── id が分かっている     → get_node (read-only、重力場不変)
 ├── 意外な繋がり          → explore (diversity 高)
 ├── 過去の自分の人格      → inherit_persona
 └── 状態を見る            → reflect (11 aspects)
