@@ -22,6 +22,7 @@
 - [As Narrative Engine](Guides-Use-As-Narrative-Engine)
 - [Multi-Agent Setup](Guides-Multi-Agent)
 - [Per-Project DBs](Guides-Per-Project-DBs)
+- [Multiverse (1人1宇宙)](Guides-Use-Multiverse)
 - [Ambient Recall](Guides-Ambient-Recall)
 - [Visualization](Guides-Visualization)
 
@@ -42,6 +43,12 @@
 
 ### ⚙ Operations
 - [Server Setup](Operations-Server-Setup)
+- [Multiverse 運用プレイブック（統合）](Operations-Multiverse-Operations)
+- [Multiverse クイック健康チェック（パニック時）](Operations-Multiverse-Quick-Check)
+- [Multiverse Setup (MV3)](Operations-Multiverse-Setup)
+- [Multiverse Import Universe](Operations-Multiverse-Import-Universe)
+- [Control Plane (MV4)](Operations-Control-Plane)
+- [Backup & DR (MV5)](Operations-Backup-Multiverse)
 - [Resource Requirements (VRAM/RAM/Disk)](Operations-Resource-Requirements)
 - [Tuning](Operations-Tuning)
 - [Ingestion (files & chat history)](Operations-Ingestion)
@@ -79,6 +86,7 @@
 - [Lens Hygiene (ambient block の漏れ防止)](Plans-Lens-Hygiene)
 - [Instruction Surface Hygiene (指示表層と hook harness)](Plans-Instruction-Surface-Hygiene)
 - [Query as Mass Distribution](Plans-Query-Mass-Distribution)
+- [Multiverse Scale-Out (大規模化・1人1宇宙)](Plans-Multiverse-Scale-Out)
 - [SKILL.md Improvement](Plans-SKILL-MD-Improvement)
 - [Embedder Comparison (RURI vs RikkaBotan)](Plans-Embedder-Comparison)
 
