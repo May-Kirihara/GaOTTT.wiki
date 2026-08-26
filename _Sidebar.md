@@ -75,6 +75,7 @@
 - [Phase Q — Orbital Mechanics (Rosette Orbits)](Plans-Phase-Q-Orbital-Mechanics)
 - [Phase Q2 — Gravitational Scale Matching](Plans-Phase-Q2-Gravitational-Scale)
 - [Phase T — Semantic Requalification](Plans-Phase-T-Semantic-Requalification)
+- [Phase U — Review Hardening](Plans-Phase-U-Review-Hardening)
 - [Observation Apparatus Refinement](Plans-Observation-Apparatus-Refinement)
 - [Observation Apparatus Round 2 (dogfooding 2026-06-12 起点)](Plans-Observation-Apparatus-Round-2)
 - [Hardening — Concurrency & Persistence](Plans-Hardening-Concurrency-Persistence)
